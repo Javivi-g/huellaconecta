@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { NgFor } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
   IonToolbar,
@@ -10,6 +11,10 @@ import {
   IonCardContent,
   IonCardHeader,
   IonCardTitle,
+  IonSearchbar,
+  IonSegment,
+  IonSegmentButton,
+  IonLabel
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 
@@ -19,6 +24,8 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./mascotas.page.scss'],
   imports: [
     NgFor,
+    NgIf,
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -28,10 +35,17 @@ import { RouterLink } from '@angular/router';
     IonCardContent,
     IonCardHeader,
     IonCardTitle,
+    IonSearchbar,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
     RouterLink
   ],
 })
 export class MascotasPage {
+  busqueda = '';
+  filtroEspecie = 'todas';
+
   mascotas = [
     {
       id: 1,
@@ -58,4 +72,18 @@ export class MascotasPage {
       imagen: 'assets/mascotas/nina.jpg'
     }
   ];
+
+  get mascotasFiltradas() {
+    return this.mascotas.filter(mascota => {
+      const coincideNombre = mascota.nombre
+        .toLowerCase()
+        .includes(this.busqueda.toLowerCase());
+
+      const coincideEspecie =
+        this.filtroEspecie === 'todas' ||
+        mascota.especie.toLowerCase() === this.filtroEspecie.toLowerCase();
+
+      return coincideNombre && coincideEspecie;
+    });
+  }
 }

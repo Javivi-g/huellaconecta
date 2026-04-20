@@ -10,7 +10,26 @@
     Estas son algunas mascotas disponibles para encontrar un nuevo hogar.
   </p>
 
-  <ion-card *ngFor="let mascota of mascotas" class="pet-card">
+  <ion-searchbar
+    [(ngModel)]="busqueda"
+    placeholder="Buscar por nombre">
+  </ion-searchbar>
+
+  <ion-segment [(ngModel)]="filtroEspecie">
+    <ion-segment-button value="todas">
+      <ion-label>Todas</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="Perrita">
+      <ion-label>Perros</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="Gato">
+      <ion-label>Gatos</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-card *ngFor="let mascota of mascotasFiltradas" class="pet-card">
     <img [src]="mascota.imagen" alt="Mascota" class="pet-image">
 
     <ion-card-header>
@@ -29,6 +48,10 @@
       </ion-button>
     </ion-card-content>
   </ion-card>
+
+  <p class="sin-resultados" *ngIf="mascotasFiltradas.length === 0">
+    No se encontraron mascotas con ese filtro.
+  </p>
 
   <ion-button expand="block" routerLink="/home" fill="outline">
     Volver al inicio

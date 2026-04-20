@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Detalle de mascota</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div *ngIf="mascota; else noEncontrada">
+    <h1>{{ mascota.nombre }}</h1>
+    <p><strong>Especie:</strong> {{ mascota.especie }}</p>
+    <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
+    <p><strong>Tamaño:</strong> {{ mascota.tamano }}</p>
+    <p><strong>Estado:</strong> {{ mascota.estado }}</p>
+    <p><strong>Descripción:</strong> {{ mascota.descripcion }}</p>
+
+    <ion-button expand="block" color="primary" routerLink="/solicitud">
+      Solicitar adopción
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" routerLink="/mascotas">
+      Volver a mascotas
+    </ion-button>
+  </div>
+
+  <ng-template #noEncontrada>
+    <h1>Mascota no encontrada</h1>
+    <ion-button expand="block" routerLink="/mascotas">
+      Volver
+    </ion-button>
+  </ng-template>
+</ion-content>

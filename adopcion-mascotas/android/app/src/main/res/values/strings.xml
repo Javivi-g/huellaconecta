@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Adopción Mascotas</string>
+    <string name="title_activity_main">Adopción Mascotas</string>
+    <string name="package_name">com.roron.adopcionmascotas</string>
+    <string name="custom_url_scheme">com.roron.adopcionmascotas</string>
+</resources>

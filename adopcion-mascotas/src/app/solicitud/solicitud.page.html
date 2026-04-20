@@ -1,0 +1,83 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Solicitud de adopción</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <h1>Postula para adoptar</h1>
+  <p>Completa este formulario para iniciar el proceso de adopción.</p>
+
+  <form #form="ngForm" (ngSubmit)="enviarSolicitud(form)">
+    <ion-item>
+      <ion-label position="stacked">Nombre completo</ion-label>
+      <ion-input
+        name="nombre"
+        [(ngModel)]="nombre"
+        #nombreInput="ngModel"
+        required>
+      </ion-input>
+    </ion-item>
+    <p class="error" *ngIf="form.submitted && nombreInput.invalid">
+      El nombre es obligatorio.
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">Correo electrónico</ion-label>
+      <ion-input
+        name="correo"
+        type="email"
+        [(ngModel)]="correo"
+        #correoInput="ngModel"
+        required
+        email>
+      </ion-input>
+    </ion-item>
+    <p class="error" *ngIf="form.submitted && correoInput.invalid">
+      Ingresa un correo válido.
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">Teléfono</ion-label>
+      <ion-input
+        name="telefono"
+        [(ngModel)]="telefono"
+        #telefonoInput="ngModel"
+        required>
+      </ion-input>
+    </ion-item>
+    <p class="error" *ngIf="form.submitted && telefonoInput.invalid">
+      El teléfono es obligatorio.
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">¿Por qué quieres adoptar?</ion-label>
+      <ion-textarea
+        name="motivo"
+        [(ngModel)]="motivo"
+        #motivoInput="ngModel"
+        required>
+      </ion-textarea>
+    </ion-item>
+    <p class="error" *ngIf="form.submitted && motivoInput.invalid">
+      Este campo es obligatorio.
+    </p>
+
+    <ion-button expand="block" color="primary" type="submit">
+      Enviar solicitud
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" routerLink="/mascotas">
+      Volver a mascotas
+    </ion-button>
+  </form>
+
+  <ion-toast
+    [isOpen]="mostrarToast"
+    message="Solicitud enviada correctamente"
+    duration="2000"
+    color="success"
+    position="bottom"
+    (didDismiss)="cerrarToast()">
+  </ion-toast>
+</ion-content>

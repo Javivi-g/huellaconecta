@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mascotas disponibles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <h1>Mascotas en adopción</h1>
+  <p>Estas son algunas mascotas disponibles para encontrar un nuevo hogar.</p>
+
+  <div class="pet-box" *ngFor="let mascota of mascotas">
+    <h2>{{ mascota.nombre }}</h2>
+    <p>{{ mascota.especie }}, {{ mascota.edad }} año(s).</p>
+    <p>{{ mascota.descripcion }}</p>
+
+    <ion-button
+      expand="block"
+      [routerLink]="['/mascotas', mascota.id]">
+      Ver detalle
+    </ion-button>
+  </div>
+
+  <ion-button expand="block" routerLink="/home" fill="outline">
+    Volver al inicio
+  </ion-button>
+</ion-content>

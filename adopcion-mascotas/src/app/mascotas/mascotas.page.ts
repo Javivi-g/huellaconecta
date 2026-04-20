@@ -5,7 +5,11 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonButton
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 
@@ -20,6 +24,10 @@ import { RouterLink } from '@angular/router';
     IonTitle,
     IonContent,
     IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
     RouterLink
   ],
 })
@@ -30,21 +38,24 @@ export class MascotasPage {
       nombre: 'Luna',
       especie: 'Perrita',
       edad: 2,
-      descripcion: 'Tamaño mediano, cariñosa y juguetona.'
+      descripcion: 'Tamaño mediano, cariñosa y juguetona.',
+      imagen: 'assets/mascotas/luna.jpg'
     },
     {
       id: 2,
       nombre: 'Max',
       especie: 'Gato',
       edad: 1,
-      descripcion: 'Muy juguetón y sociable.'
+      descripcion: 'Muy juguetón y sociable.',
+      imagen: 'assets/mascotas/max.jpg'
     },
     {
       id: 3,
       nombre: 'Nina',
       especie: 'Perrita',
       edad: 3,
-      descripcion: 'Tranquila, ideal para familia.'
+      descripcion: 'Tranquila, ideal para familia.',
+      imagen: 'assets/mascotas/nina.jpg'
     }
   ];
 }

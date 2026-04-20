@@ -4,34 +4,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div class="hero">
+<ion-content [fullscreen]="true" class="home-content ion-padding">
+  <div class="hero-text">
     <h1>Encuentra a tu nuevo mejor amigo</h1>
     <p>
-      Adopta perros y gatos de forma fácil, segura y desde cualquier dispositivo.
+      Explora mascotas disponibles, revisa sus detalles y conoce una forma
+      simple de gestionar futuras solicitudes de adopción.
     </p>
 
-<ion-button expand="block" shape="round" color="primary" routerLink="/mascotas">
-  Ver mascotas
-</ion-button>
+    <ion-button expand="block" routerLink="/mascotas">
+      Ver mascotas
+    </ion-button>
 
-    <ion-button expand="block" fill="outline" shape="round" color="primary">
-      Iniciar adopción
+    <ion-button expand="block" fill="outline" routerLink="/login">
+      Iniciar sesión
     </ion-button>
   </div>
 
-  <div class="info-box">
-    <h2>Adopción híbrida</h2>
-    <p>
-      Vive una experiencia continua entre web y móvil para revisar mascotas,
-      postular y hacer seguimiento del proceso.
-    </p>
-  </div>
+  <div class="info-section">
+    <div class="info-card">
+      <h2>¿Qué puedes hacer?</h2>
+      <p>
+        Puedes buscar mascotas, revisar su información y avanzar luego
+        hacia un proceso de adopción más ordenado.
+      </p>
+    </div>
 
-  <div class="info-box">
-    <h2>Mascotas destacadas</h2>
-    <p>
-      Próximamente aquí aparecerán perros y gatos disponibles para adopción.
-    </p>
+    <div class="info-card">
+      <h2>Adopción responsable</h2>
+      <p>
+        La app está pensada para apoyar una experiencia clara, simple
+        y centrada en encontrar un hogar adecuado para cada mascota.
+      </p>
+    </div>
   </div>
 </ion-content>

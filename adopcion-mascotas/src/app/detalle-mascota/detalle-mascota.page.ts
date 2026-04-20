@@ -6,7 +6,12 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
-  IonButton
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonImg
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -20,6 +25,11 @@ import {
     IonTitle,
     IonContent,
     IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonImg,
     RouterLink
   ],
 })
@@ -32,9 +42,10 @@ export class DetalleMascotaPage {
       nombre: 'Luna',
       especie: 'Perrita',
       edad: 2,
-      descripcion: 'Tamaño mediano, carinosa y juguetona.',
+      descripcion: 'Tamaño mediano, cariñosa y juguetona.',
       tamano: 'Mediano',
-      estado: 'Disponible'
+      estado: 'Disponible',
+      imagen: 'assets/mascotas/luna.jpg'
     },
     {
       id: 2,
@@ -43,7 +54,8 @@ export class DetalleMascotaPage {
       edad: 1,
       descripcion: 'Muy juguetón y sociable.',
       tamano: 'Pequeño',
-      estado: 'Disponible'
+      estado: 'Disponible',
+      imagen: 'assets/mascotas/max.jpg'
     },
     {
       id: 3,
@@ -52,7 +64,8 @@ export class DetalleMascotaPage {
       edad: 3,
       descripcion: 'Tranquila, ideal para familia.',
       tamano: 'Mediano',
-      estado: 'Disponible'
+      estado: 'Disponible',
+      imagen: 'assets/mascotas/nina.jpg'
     }
   ];
 

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Toast } from '@capacitor/toast';
 import {
   IonHeader,
   IonToolbar,
@@ -11,8 +12,7 @@ import {
   IonItem,
   IonInput,
   IonTextarea,
-  IonLabel,
-  IonToast
+  IonLabel
 } from '@ionic/angular/standalone';
 
 @Component({
@@ -31,8 +31,7 @@ import {
     IonItem,
     IonInput,
     IonTextarea,
-    IonLabel,
-    IonToast
+    IonLabel
   ],
 })
 export class SolicitudPage {
@@ -40,18 +39,16 @@ export class SolicitudPage {
   correo = '';
   telefono = '';
   motivo = '';
-  mostrarToast = false;
 
-  enviarSolicitud(form: NgForm) {
+  async enviarSolicitud(form: NgForm) {
     if (form.invalid) {
       return;
     }
 
-    this.mostrarToast = true;
-    form.resetForm();
-  }
+    await Toast.show({
+      text: 'Solicitud enviada correctamente'
+    });
 
-  cerrarToast() {
-    this.mostrarToast = false;
+    form.resetForm();
   }
 }

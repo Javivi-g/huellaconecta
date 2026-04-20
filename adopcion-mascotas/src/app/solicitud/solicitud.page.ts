@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Toast } from '@capacitor/toast';
 import {
   IonHeader,
@@ -40,6 +40,8 @@ export class SolicitudPage {
   telefono = '';
   motivo = '';
 
+  constructor(private router: Router) {}
+
   async enviarSolicitud(form: NgForm) {
     if (form.invalid) {
       return;
@@ -50,5 +52,6 @@ export class SolicitudPage {
     });
 
     form.resetForm();
+    this.router.navigate(['/mascotas']);
   }
 }

@@ -1,89 +1,73 @@
-import { Component } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { Component, OnInit, inject } from '@angular/core'; // Añadimos OnInit e inject
+import { NgFor, NgIf, AsyncPipe } from '@angular/common'; // Añadimos AsyncPipe
 import { FormsModule } from '@angular/forms';
 import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonButton,
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
-  IonSearchbar,
-  IonSegment,
-  IonSegmentButton,
-  IonLabel
+  IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
+  IonCard, IonCardContent, IonCardHeader, IonCardTitle,
+  IonSearchbar, IonSegment, IonSegmentButton, IonLabel
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
+
+// 1. Importamos el servicio y herramientas de RxJS
+import { FirebaseService } from '../services/firebase'; 
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-mascotas',
   templateUrl: './mascotas.page.html',
   styleUrls: ['./mascotas.page.scss'],
+  standalone: true,
   imports: [
-    NgFor,
-    NgIf,
-    FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonButton,
-    IonCard,
-    IonCardContent,
-    IonCardHeader,
-    IonCardTitle,
-    IonSearchbar,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    RouterLink
+    NgFor, NgIf, AsyncPipe, // El AsyncPipe es clave para Firebase
+    FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, 
+    IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
+    IonSearchbar, IonSegment, IonSegmentButton, IonLabel, RouterLink
   ],
 })
-export class MascotasPage {
-  busqueda = '';
-  filtroEspecie = 'todas';
+export class MascotasPage implements OnInit {
+  
+  // 2. Inyectamos el servicio
+  private firebaseSvc = inject(FirebaseService);
 
-  mascotas = [
-    {
-      id: 1,
-      nombre: 'Luna',
-      especie: 'Perrita',
-      edad: 2,
-      descripcion: 'Tamaño mediano, cariñosa y juguetona.',
-      imagen: 'assets/mascotas/luna.jpg'
-    },
-    {
-      id: 2,
-      nombre: 'Max',
-      especie: 'Gato',
-      edad: 1,
-      descripcion: 'Muy juguetón y sociable.',
-      imagen: 'assets/mascotas/max.jpg'
-    },
-    {
-      id: 3,
-      nombre: 'Nina',
-      especie: 'Perrita',
-      edad: 3,
-      descripcion: 'Tranquila, ideal para familia.',
-      imagen: 'assets/mascotas/nina.jpg'
-    }
-  ];
+  // Variables para filtros (usamos "Subjects" para que reaccionen al cambio)
+  busqueda$ = new BehaviorSubject<string>('');
+  filtroEspecie$ = new BehaviorSubject<string>('todas');
+  
+  // Esta será la lista final que verás en el HTML
+  mascotasFiltradas$!: Observable<any[]>;
 
-  get mascotasFiltradas() {
-    return this.mascotas.filter(mascota => {
-      const coincideNombre = mascota.nombre
-        .toLowerCase()
-        .includes(this.busqueda.toLowerCase());
+  ngOnInit() {
+    // 3. Obtenemos las mascotas de Firebase
+    const mascotasFirebase$ = this.firebaseSvc.obtenerMascotas();
 
-      const coincideEspecie =
-        this.filtroEspecie === 'todas' ||
-        mascota.especie.toLowerCase() === this.filtroEspecie.toLowerCase();
+    // 4. Combinamos los datos de la nube con tus filtros de búsqueda
+    this.mascotasFiltradas$ = combineLatest([
+      mascotasFirebase$,
+      this.busqueda$,
+      this.filtroEspecie$
+    ]).pipe(
+      map(([mascotas, busqueda, filtro]) => {
+        return mascotas.filter(mascota => {
+          const coincideNombre = mascota.nombre
+            .toLowerCase()
+            .includes(busqueda.toLowerCase());
 
-      return coincideNombre && coincideEspecie;
-    });
+          const coincideEspecie =
+            filtro === 'todas' ||
+            mascota.especie.toLowerCase() === filtro.toLowerCase();
+
+          return coincideNombre && coincideEspecie;
+        });
+      })
+    );
+  }
+
+  // Funciones para actualizar los filtros cuando escribes o tocas un segmento
+  onSearchChange(event: any) {
+    this.busqueda$.next(event.detail.value || '');
+  }
+
+  onFilterChange(event: any) {
+    this.filtroEspecie$.next(event.detail.value || 'todas');
   }
 }

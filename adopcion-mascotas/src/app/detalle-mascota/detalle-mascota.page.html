@@ -1,11 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
-    <!-- 1. Agregamos el botón de volver (quita el error del terminal) -->
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/mascotas"></ion-back-button>
     </ion-buttons>
     
-    <!-- El ? evita errores mientras cargan los datos de la nube -->
     <ion-title>Detalle de {{ mascota?.nombre }}</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -22,25 +20,27 @@
       <p><strong>Especie:</strong> {{ mascota.especie }}</p>
       <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
       
-      <!-- Usamos un texto por defecto si el campo no existe en Firebase -->
       <p><strong>Tamaño:</strong> {{ mascota.tamano || 'No especificado' }}</p>
       <p><strong>Estado:</strong> {{ mascota.estado || 'Disponible' }}</p>
       
       <p><strong>Descripción:</strong></p>
       <p>{{ mascota.descripcion }}</p>
 
-      <ion-button expand="block" color="primary" routerLink="/solicitud">
+      <!-- MODIFICACIÓN AQUÍ: Enviamos el nombre de la mascota como un parámetro -->
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        [routerLink]="['/solicitud']"
+        [queryParams]="{ mascota: mascota?.nombre }">
         Solicitar adopción
       </ion-button>
 
-      <!-- Este botón es redundante si ya tienes el de arriba, pero puedes dejarlo -->
       <ion-button expand="block" fill="outline" routerLink="/mascotas" class="ion-margin-top">
         Volver a mascotas
       </ion-button>
     </ion-card-content>
   </ion-card>
 
-  <!-- 2. Mensaje de carga mientras Firebase responde -->
   <div *ngIf="!mascota" style="text-align: center; margin-top: 50px;">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Cargando datos de la mascota...</p>

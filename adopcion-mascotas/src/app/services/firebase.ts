@@ -48,4 +48,9 @@ export class FirebaseService {
     const mascotaRef = collection(this.firestore, 'mascotas');
     return collectionData(mascotaRef, { idField: 'id' }) as Observable<any[]>;
   }
+
+  crearSolicitud(solicitud: any) {
+  const solicitudRef = collection(this.firestore, 'solicitudes');
+  return addDoc(solicitudRef, solicitud);
+}
 }

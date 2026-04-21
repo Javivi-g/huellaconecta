@@ -1,5 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
+    <!-- Agregamos los botones para que el terminal no dé Warning -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mascotas"></ion-back-button>
+    </ion-buttons>
     <ion-title>Solicitud de adopción</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -18,7 +22,8 @@
         required>
       </ion-input>
     </ion-item>
-    <p class="error" *ngIf="form.submitted && nombreInput.invalid">
+    <!-- Los errores ahora se verán bien en rojo -->
+    <p class="error-text" *ngIf="form.submitted && nombreInput.invalid">
       El nombre es obligatorio.
     </p>
 
@@ -33,7 +38,7 @@
         email>
       </ion-input>
     </ion-item>
-    <p class="error" *ngIf="form.submitted && correoInput.invalid">
+    <p class="error-text" *ngIf="form.submitted && correoInput.invalid">
       Ingresa un correo válido.
     </p>
 
@@ -41,13 +46,15 @@
       <ion-label position="stacked">Teléfono</ion-label>
       <ion-input
         name="telefono"
+        type="tel"
         [(ngModel)]="telefono"
         #telefonoInput="ngModel"
-        required>
+        required
+        minlength="9">
       </ion-input>
     </ion-item>
-    <p class="error" *ngIf="form.submitted && telefonoInput.invalid">
-      El teléfono es obligatorio.
+    <p class="error-text" *ngIf="form.submitted && (telefonoInput.invalid || telefono.length < 9)">
+      El teléfono debe tener al menos 9 dígitos.
     </p>
 
     <ion-item>
@@ -59,17 +66,16 @@
         required>
       </ion-textarea>
     </ion-item>
-    <p class="error" *ngIf="form.submitted && motivoInput.invalid">
+    <p class="error-text" *ngIf="form.submitted && motivoInput.invalid">
       Este campo es obligatorio.
     </p>
 
-    <ion-button expand="block" color="primary" type="submit">
+    <ion-button expand="block" color="primary" type="submit" class="ion-margin-top">
       Enviar solicitud
     </ion-button>
 
     <ion-button expand="block" fill="outline" routerLink="/mascotas">
-      Volver a mascotas
+      Cancelar
     </ion-button>
   </form>
-
 </ion-content>

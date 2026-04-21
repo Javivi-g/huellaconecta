@@ -16,12 +16,12 @@
       Ver mascotas
     </ion-button>
 
-    <!-- SOLO se ve si NO estás logueado -->
+    <!-- Botón dinámico: Iniciar sesión -->
     <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login">
       Iniciar sesión
     </ion-button>
 
-    <!-- SOLO se ve si YA ESTÁS logueado -->
+    <!-- Botón dinámico: Cerrar sesión -->
     <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()">
       Cerrar sesión
     </ion-button>
@@ -45,9 +45,9 @@
     </div>
   </div>
 
-  <!-- ZONA DE ADMINISTRADOR: Solo aparece si iniciaste sesión -->
-  <div *ngIf="estaLogueado" class="admin-section" style="margin-top: 50px; border-top: 1px solid #ccc; padding-top: 20px;">
-    <p style="text-align: center; font-size: 0.8em; color: gray;">Zona de Gestión</p>
+  <!-- ZONA DE ADMINISTRADOR: Estilos movidos al SCSS para que cambien con el modo oscuro -->
+  <div *ngIf="estaLogueado" class="admin-section">
+    <p class="admin-label">Zona de Gestión</p>
     <ion-button expand="block" color="danger" fill="clear" routerLink="/admin-mascotas">
       Panel Administrador
     </ion-button>

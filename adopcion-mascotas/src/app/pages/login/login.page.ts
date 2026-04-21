@@ -22,25 +22,42 @@ export class LoginPage {
   async entrar() {
     if (this.email && this.password) {
       try {
+        // 1. Intentamos el inicio de sesión
         await this.firebaseSvc.login(this.email, this.password);
         
+        // 2. Mostramos mensaje de éxito
         const toast = await this.toastCtrl.create({
-          message: '¡Bienvenido!',
-          duration: 2000,
-          color: 'success'
+          message: '¡Bienvenido Administrador!',
+          duration: 1500,
+          color: 'success',
+          position: 'top'
         });
-        toast.present();
+        await toast.present();
 
-        this.navCtrl.navigateRoot('/home'); // Al entrar, vamos al Home
+        // 3. NAVEGACIÓN CRÍTICA PARA ANDROID:
+        // Usamos navigateRoot para limpiar el historial y forzar la carga del Home
+        // Esto evita que te quedes "pegado" en la pantalla de login.
+        await this.navCtrl.navigateRoot('/home', { animated: true, animationDirection: 'forward' });
 
       } catch (error: any) {
+        console.error('Error de login:', error);
         const toast = await this.toastCtrl.create({
-          message: 'Usuario o contraseña incorrectos',
+          message: 'Error: Credenciales no válidas',
           duration: 2000,
-          color: 'danger'
+          color: 'danger',
+          position: 'top'
         });
-        toast.present();
+        await toast.present();
       }
+    } else {
+      // Si intenta entrar con campos vacíos
+      const toast = await this.toastCtrl.create({
+        message: 'Por favor, completa todos los campos',
+        duration: 2000,
+        color: 'warning',
+        position: 'top'
+      });
+      await toast.present();
     }
   }
 }

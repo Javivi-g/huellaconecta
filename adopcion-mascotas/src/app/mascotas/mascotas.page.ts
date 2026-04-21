@@ -1,17 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { NgFor, NgIf, AsyncPipe } from '@angular/common';
+import { NgFor, NgIf, AsyncPipe, JsonPipe } from '@angular/common'; // Solo una línea limpia aquí
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
   IonCard, IonCardContent, IonCardHeader, IonCardTitle,
   IonSearchbar, IonSegment, IonSegmentButton, IonLabel,
-  IonIcon, AlertController // Añadimos iconos y controlador de alertas
+  IonIcon, AlertController 
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 
 import { FirebaseService } from '../services/firebase'; 
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
-import { addIcons } from 'ionicons'; // Herramientas de iconos
+import { addIcons } from 'ionicons'; 
 import { trashOutline, createOutline } from 'ionicons/icons';
 
 @Component({
@@ -20,7 +20,7 @@ import { trashOutline, createOutline } from 'ionicons/icons';
   styleUrls: ['./mascotas.page.scss'],
   standalone: true,
   imports: [
-    NgFor, NgIf, AsyncPipe,
+    NgFor, NgIf, AsyncPipe, JsonPipe,
     FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, 
     IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
     IonSearchbar, IonSegment, IonSegmentButton, IonLabel, IonIcon, RouterLink
@@ -29,23 +29,19 @@ import { trashOutline, createOutline } from 'ionicons/icons';
 export class MascotasPage implements OnInit {
   
   private firebaseSvc = inject(FirebaseService);
-  private alertCtrl = inject(AlertController); // Para confirmar antes de borrar
+  private alertCtrl = inject(AlertController); 
 
   busqueda$ = new BehaviorSubject<string>('');
   filtroEspecie$ = new BehaviorSubject<string>('todas');
   
   mascotasFiltradas$!: Observable<any[]>;
-  
-  // Variable para saber si mostrar botones de Admin
   estaLogueado = false;
 
   constructor() {
-    // Registramos los iconos de borrar y editar
     addIcons({ trashOutline, createOutline });
   }
 
   ngOnInit() {
-    // 1. Revisamos si el usuario es Admin para mostrar los botones
     this.firebaseSvc.getUserState().subscribe(user => {
       this.estaLogueado = !!user;
     });
@@ -73,7 +69,6 @@ export class MascotasPage implements OnInit {
     );
   }
 
-  // --- FUNCIÓN PARA ELIMINAR ---
   async confirmarEliminacion(id: string, nombre: string) {
     const alert = await this.alertCtrl.create({
       header: '¿Eliminar Mascota?',

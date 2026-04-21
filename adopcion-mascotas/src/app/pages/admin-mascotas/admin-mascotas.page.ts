@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, ToastController, NavController } from '@ionic/angular';
 import { FirebaseService } from '../../services/firebase';
+import { ActivatedRoute } from '@angular/router'; // Para capturar datos si editamos
 
 @Component({
   selector: 'app-admin-mascotas',
@@ -11,43 +12,53 @@ import { FirebaseService } from '../../services/firebase';
   standalone: true,
   imports: [IonicModule, CommonModule, FormsModule]
 })
-export class AdminMascotasPage {
+export class AdminMascotasPage implements OnInit {
   
   private firebaseSvc = inject(FirebaseService);
   private toastCtrl = inject(ToastController);
   private navCtrl = inject(NavController);
+  private route = inject(ActivatedRoute);
 
-  // Objeto donde guardaremos los datos del formulario
+  // Variable para saber si estamos editando o creando
+  idMascota: string | null = null;
+
   nuevaMascota = {
     nombre: '',
     especie: '',
     edad: 0,
     descripcion: '',
-    imagen: 'assets/mascotas/nina.jpg' // Por ahora una fija mientras vemos Storage
+    imagen: 'assets/mascotas/nina.jpg'
   };
 
-  async guardar() {
-    if (this.nuevaMascota.nombre == '' || this.nuevaMascota.especie == '') {
-      const toast = await this.toastCtrl.create({
-        message: 'Por favor, completa los campos básicos',
-        duration: 2000,
-        color: 'warning'
-      });
-      toast.present();
-      return;
+  ngOnInit() {
+    // Intentamos recibir datos por si venimos del botón "Editar"
+    const data = this.route.snapshot.queryParamMap.get('datos');
+    if (data) {
+      const mascotaParaEditar = JSON.parse(data);
+      this.idMascota = mascotaParaEditar.id;
+      this.nuevaMascota = mascotaParaEditar;
     }
+  }
 
+  async guardar() {
     try {
-      await this.firebaseSvc.crearMascota(this.nuevaMascota);
-      const toast = await this.toastCtrl.create({
-        message: '¡Mascota agregada con éxito!',
-        duration: 2000,
-        color: 'success'
-      });
-      toast.present();
-      this.navCtrl.back(); // Volver atrás al terminar
+      if (this.idMascota) {
+        // MODO EDITAR
+        await this.firebaseSvc.actualizarMascota(this.idMascota, this.nuevaMascota);
+        this.mostrarToast('Mascota actualizada con éxito');
+      } else {
+        // MODO CREAR
+        await this.firebaseSvc.crearMascota(this.nuevaMascota);
+        this.mostrarToast('Mascota creada con éxito');
+      }
+      this.navCtrl.back();
     } catch (error) {
-      console.error(error);
+      this.mostrarToast('Error al guardar datos');
     }
+  }
+
+  async mostrarToast(msg: string) {
+    const toast = await this.toastCtrl.create({ message: msg, duration: 2000 });
+    toast.present();
   }
 }

@@ -47,8 +47,21 @@
         Ver detalle
       </ion-button>
 
-      <!-- SECCIÓN DE ADMINISTRACIÓN: Solo visible si está logueado -->
+      <!-- SECCIÓN DE ADMINISTRACIÓN: Gestión de Mascotas -->
       <div *ngIf="estaLogueado" class="admin-actions" style="margin-top: 10px; display: flex; gap: 8px;">
+        
+        <!-- BOTÓN EDITAR: Envía los datos actuales al formulario -->
+        <ion-button 
+          fill="outline" 
+          color="warning" 
+          style="flex: 1;"
+          [routerLink]="['/admin-mascotas']"
+          [queryParams]="{ datos: mascota | json }">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Editar
+        </ion-button>
+
+        <!-- BOTÓN ELIMINAR -->
         <ion-button 
           fill="outline" 
           color="danger" 
@@ -57,6 +70,7 @@
           <ion-icon name="trash-outline" slot="start"></ion-icon>
           Eliminar
         </ion-button>
+        
       </div>
 
     </ion-card-content>

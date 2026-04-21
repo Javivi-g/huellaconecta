@@ -1,0 +1,12 @@
+.solicitud-card {
+  p {
+    /* Cambiamos el color para que sea más claro en modo oscuro */
+    color: var(--ion-color-step-150, #eee) !important; 
+    font-size: 0.95rem;
+  }
+
+  strong {
+    /* Color para las etiquetas (Correo:, Teléfono:) */
+    color: var(--ion-color-primary); 
+  }
+}

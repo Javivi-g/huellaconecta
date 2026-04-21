@@ -37,7 +37,7 @@ export class AdminMascotasPage implements OnInit {
     especie: '',
     edad: 0,
     descripcion: '',
-    imagen: 'assets/mascotas/nina.jpg'
+    imagen: ''
   };
 
   ngOnInit() {

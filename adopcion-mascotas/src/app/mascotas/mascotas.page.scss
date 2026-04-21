@@ -21,20 +21,19 @@ ion-segment {
 }
 
 /* --- ESTILOS DE LA TARJETA ADAPTATIVA --- */
-.pet-card {
-  /* Fondo automático según el tema del celular */
-  --background: var(--ion-card-background, var(--ion-item-background, #fff));
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
 .pet-image {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: 250px; /* Altura fija para que todas las tarjetas sean iguales */
+  object-fit: cover; /* Recorta la imagen para que llene el espacio sin estirarse */
+  object-position: center; /* Asegura que el centro de la foto (la mascota) sea lo que se vea */
   display: block;
+}
+
+.pet-card {
+  --background: var(--ion-card-background);
+  border-radius: 16px;
+  overflow: hidden; /* Esto asegura que las esquinas de la foto se redondeen con la tarjeta */
+  margin-bottom: 20px;
 }
 
 ion-card-title {

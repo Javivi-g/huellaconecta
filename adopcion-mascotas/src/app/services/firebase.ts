@@ -1,8 +1,16 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, collection, addDoc, collectionData } from '@angular/fire/firestore';
+import { 
+  Firestore, 
+  collection, 
+  addDoc, 
+  collectionData, 
+  doc, 
+  updateDoc, 
+  deleteDoc 
+} from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
-// --- NUEVOS IMPORTS PARA LOGIN ---
+// --- IMPORTS DE AUTENTICACIÓN ---
 import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/fire/auth';
 
 @Injectable({
@@ -10,33 +18,28 @@ import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/f
 })
 export class FirebaseService {
   private firestore = inject(Firestore);
-  
-  // Inyectamos el módulo de Autenticación
   private auth = inject(Auth); 
 
   constructor() { }
 
   // ==========================================
-  // FUNCIONES DE AUTENTICACIÓN
+  // 1. FUNCIONES DE AUTENTICACIÓN
   // ==========================================
 
-  // Iniciar sesión con correo y clave
   login(email: string, pass: string) {
     return signInWithEmailAndPassword(this.auth, email, pass);
   }
 
-  // Cerrar sesión
   logout() {
     return signOut(this.auth);
   }
 
-  // Observa si el usuario está conectado o no
   getUserState() {
     return authState(this.auth);
   }
 
   // ==========================================
-  // FUNCIONES DE MASCOTAS (Tus funciones actuales)
+  // 2. FUNCIONES DE MASCOTAS (CRUD Completo)
   // ==========================================
 
   crearMascota(mascota: any) {
@@ -49,8 +52,35 @@ export class FirebaseService {
     return collectionData(mascotaRef, { idField: 'id' }) as Observable<any[]>;
   }
 
+  // Función para editar una mascota
+  actualizarMascota(id: string, mascota: any) {
+    const mascotaDocRef = doc(this.firestore, `mascotas/${id}`);
+    return updateDoc(mascotaDocRef, mascota);
+  }
+
+  // Función para borrar una mascota
+  eliminarMascota(id: string) {
+    const mascotaDocRef = doc(this.firestore, `mascotas/${id}`);
+    return deleteDoc(mascotaDocRef);
+  }
+
+  // ==========================================
+  // 3. FUNCIONES DE SOLICITUDES
+  // ==========================================
+
   crearSolicitud(solicitud: any) {
-  const solicitudRef = collection(this.firestore, 'solicitudes');
-  return addDoc(solicitudRef, solicitud);
-}
+    const solicitudRef = collection(this.firestore, 'solicitudes');
+    return addDoc(solicitudRef, solicitud);
+  }
+
+  obtenerSolicitudes(): Observable<any[]> {
+    const solicitudesRef = collection(this.firestore, 'solicitudes');
+    return collectionData(solicitudesRef, { idField: 'id' }) as Observable<any[]>;
+  }
+
+  // Opcional: Función para borrar una solicitud (cuando ya se procesó)
+  eliminarSolicitud(id: string) {
+    const solicitudDocRef = doc(this.firestore, `solicitudes/${id}`);
+    return deleteDoc(solicitudDocRef);
+  }
 }

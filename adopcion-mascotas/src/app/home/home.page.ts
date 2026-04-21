@@ -1,17 +1,20 @@
-import { Component, OnInit, inject } from '@angular/core'; // Añadimos OnInit e inject
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common'; // ¡VITAL para usar *ngIf!
+import { CommonModule } from '@angular/common';
 import {
   IonHeader,
   IonToolbar,
   IonTitle,
   IonContent,
   IonButton,
-  IonIcon, // Opcional si quieres iconos
+  IonIcon,
   IonButtons
 } from '@ionic/angular/standalone';
 
-// Importamos tu servicio de Firebase
+// 1. Importamos las herramientas de iconos
+import { addIcons } from 'ionicons';
+import { addCircleOutline, mailOutline } from 'ionicons/icons';
+
 import { FirebaseService } from '../services/firebase';
 
 @Component({
@@ -25,33 +28,30 @@ import { FirebaseService } from '../services/firebase';
     IonTitle, 
     IonContent, 
     IonButton, 
+    IonIcon,
     RouterLink,
-    CommonModule // <--- No olvides este para el *ngIf
+    CommonModule
   ],
 })
 export class HomePage implements OnInit {
   
   private firebaseSvc = inject(FirebaseService);
-  
-  // Esta variable controlará qué botones se ven
   estaLogueado = false;
 
+  constructor() {
+    // 2. Registramos los iconos que usamos en el HTML
+    addIcons({ addCircleOutline, mailOutline });
+  }
+
   ngOnInit() {
-    // 1. Escuchamos el estado del usuario en tiempo real
     this.firebaseSvc.getUserState().subscribe(user => {
-      if (user) {
-        this.estaLogueado = true;
-      } else {
-        this.estaLogueado = false;
-      }
+      this.estaLogueado = !!user;
     });
   }
 
-  // 2. Función para salir
   async salir() {
     try {
       await this.firebaseSvc.logout();
-      // Al salir, Firebase avisará al subscribe de arriba y estaLogueado será false
     } catch (error) {
       console.error('Error al cerrar sesión', error);
     }

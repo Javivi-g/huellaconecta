@@ -1,6 +1,6 @@
 .home-content {
-  /* Fondo automático: se adapta a gris claro o negro profundo */
-  --background: var(--ion-background-color, #f5f7fb);
+  /* Fondo automático del sistema */
+  --background: var(--ion-background-color);
 }
 
 .hero-text {
@@ -11,17 +11,18 @@
   h1 {
     font-size: 32px;
     font-weight: 800;
-    /* Color de texto adaptativo */
-    color: var(--ion-text-color, #1f2937);
+    /* Color de texto principal (Blanco puro) */
+    color: var(--ion-text-color) !important;
     margin-bottom: 12px;
   }
 
   p {
-    /* Color secundario que se adapta al contraste */
-    color: var(--ion-color-step-600, #4b5563);
+    /* AJUSTE: Usamos step-50 (casi blanco) para que la descripción se lea bien */
+    color: var(--ion-color-step-50, #ffffff) !important;
     font-size: 16px;
     line-height: 1.5;
     margin-bottom: 20px;
+    opacity: 1; 
   }
 }
 
@@ -32,36 +33,50 @@
 }
 
 .info-card {
-  /* Fondo de tarjeta automático */
-  background: var(--ion-card-background, #ffffff);
+  background: var(--ion-card-background);
   border-radius: 18px;
   padding: 20px;
-  /* Sombra más sutil para que no se vea rara en modo oscuro */
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 
   h2 {
     font-size: 22px;
     font-weight: 700;
-    /* Color de título adaptable */
-    color: var(--ion-text-color, #1f2937);
+    color: var(--ion-text-color) !important;
     margin-bottom: 10px;
   }
 
   p {
-    color: var(--ion-color-step-600, #4b5563);
+    /* AJUSTE: Texto de las tarjetas informativas con brillo alto */
+    color: var(--ion-color-step-100, #ffffff) !important;
     line-height: 1.5;
+    opacity: 1;
   }
 }
 
-/* Estilos para la zona de administrador */
 .admin-section {
   margin-top: 50px;
+  margin-bottom: 20px;
+  padding: 20px;
+  /* Borde inteligente: se vuelve gris oscuro en modo noche y gris claro en modo luz */
   border-top: 1px solid var(--ion-color-step-200, #ccc);
-  padding-top: 20px;
+  /* Un fondo muy suave para separar visualmente la zona de admin */
+  background: var(--ion-color-step-50, rgba(0,0,0,0.02));
+  border-radius: 15px;
 
   .admin-label {
     text-align: center;
-    font-size: 0.8em;
-    color: var(--ion-color-step-500, gray);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    /* Color adaptativo para que siempre se lea */
+    color: var(--ion-color-step-400, #666);
+  }
+
+  /* Espaciado entre los botones de admin */
+  ion-button {
+    margin-top: 10px;
   }
 }
+

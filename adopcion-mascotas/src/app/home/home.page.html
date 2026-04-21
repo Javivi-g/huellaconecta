@@ -45,11 +45,19 @@
     </div>
   </div>
 
-  <!-- ZONA DE ADMINISTRADOR: Estilos movidos al SCSS para que cambien con el modo oscuro -->
+  <!-- ZONA DE ADMINISTRADOR: Ahora con gestión de solicitudes -->
   <div *ngIf="estaLogueado" class="admin-section">
-    <p class="admin-label">Zona de Gestión</p>
-    <ion-button expand="block" color="danger" fill="clear" routerLink="/admin-mascotas">
-      Panel Administrador
+    <p class="admin-label">Zona de Gestión Administrativa</p>
+    
+    <ion-button expand="block" color="danger" fill="outline" routerLink="/admin-mascotas">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Agregar Mascota
+    </ion-button>
+
+    <ion-button expand="block" color="tertiary" fill="outline" routerLink="/admin-solicitudes" class="ion-margin-top">
+      <ion-icon name="mail-outline" slot="start"></ion-icon>
+      Ver Solicitudes
     </ion-button>
   </div>
 </ion-content>
+

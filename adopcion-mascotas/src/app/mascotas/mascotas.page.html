@@ -10,7 +10,6 @@
     Estas son algunas mascotas disponibles para encontrar un nuevo hogar.
   </p>
 
-  <!-- 1. Ajustamos los eventos para que los filtros funcionen con Firebase -->
   <ion-searchbar
     (ionInput)="onSearchChange($event)"
     placeholder="Buscar por nombre">
@@ -30,9 +29,7 @@
     </ion-segment-button>
   </ion-segment>
 
-  <!-- 2. Usamos el pipe | async para recibir los datos de Firestore -->
   <ion-card *ngFor="let mascota of (mascotasFiltradas$ | async)" class="pet-card">
-    <!-- Usamos un valor por defecto si la imagen no existe en Firebase -->
     <img [src]="mascota.imagen || 'assets/mascotas/placeholder.jpg'" alt="Mascota" class="pet-image">
 
     <ion-card-header>
@@ -44,16 +41,27 @@
       <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
       <p>{{ mascota.descripcion }}</p>
 
-      <!-- El ID de Firebase ahora es una cadena de texto (ej: "id738abc") -->
       <ion-button
         expand="block"
         [routerLink]="['/mascotas', mascota.id]">
         Ver detalle
       </ion-button>
+
+      <!-- SECCIÓN DE ADMINISTRACIÓN: Solo visible si está logueado -->
+      <div *ngIf="estaLogueado" class="admin-actions" style="margin-top: 10px; display: flex; gap: 8px;">
+        <ion-button 
+          fill="outline" 
+          color="danger" 
+          style="flex: 1;"
+          (click)="confirmarEliminacion(mascota.id, mascota.nombre)">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Eliminar
+        </ion-button>
+      </div>
+
     </ion-card-content>
   </ion-card>
 
-  <!-- 3. Mensaje de "sin resultados" adaptado -->
   <p class="sin-resultados" *ngIf="(mascotasFiltradas$ | async)?.length === 0">
     No se encontraron mascotas con ese filtro.
   </p>

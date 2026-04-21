@@ -1,16 +1,18 @@
-import { Component, OnInit, inject } from '@angular/core'; // Añadimos OnInit e inject
-import { NgFor, NgIf, AsyncPipe } from '@angular/common'; // Añadimos AsyncPipe
+import { Component, OnInit, inject } from '@angular/core';
+import { NgFor, NgIf, AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
   IonCard, IonCardContent, IonCardHeader, IonCardTitle,
-  IonSearchbar, IonSegment, IonSegmentButton, IonLabel
+  IonSearchbar, IonSegment, IonSegmentButton, IonLabel,
+  IonIcon, AlertController // Añadimos iconos y controlador de alertas
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 
-// 1. Importamos el servicio y herramientas de RxJS
 import { FirebaseService } from '../services/firebase'; 
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
+import { addIcons } from 'ionicons'; // Herramientas de iconos
+import { trashOutline, createOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-mascotas',
@@ -18,29 +20,38 @@ import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
   styleUrls: ['./mascotas.page.scss'],
   standalone: true,
   imports: [
-    NgFor, NgIf, AsyncPipe, // El AsyncPipe es clave para Firebase
+    NgFor, NgIf, AsyncPipe,
     FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, 
     IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
-    IonSearchbar, IonSegment, IonSegmentButton, IonLabel, RouterLink
+    IonSearchbar, IonSegment, IonSegmentButton, IonLabel, IonIcon, RouterLink
   ],
 })
 export class MascotasPage implements OnInit {
   
-  // 2. Inyectamos el servicio
   private firebaseSvc = inject(FirebaseService);
+  private alertCtrl = inject(AlertController); // Para confirmar antes de borrar
 
-  // Variables para filtros (usamos "Subjects" para que reaccionen al cambio)
   busqueda$ = new BehaviorSubject<string>('');
   filtroEspecie$ = new BehaviorSubject<string>('todas');
   
-  // Esta será la lista final que verás en el HTML
   mascotasFiltradas$!: Observable<any[]>;
+  
+  // Variable para saber si mostrar botones de Admin
+  estaLogueado = false;
+
+  constructor() {
+    // Registramos los iconos de borrar y editar
+    addIcons({ trashOutline, createOutline });
+  }
 
   ngOnInit() {
-    // 3. Obtenemos las mascotas de Firebase
+    // 1. Revisamos si el usuario es Admin para mostrar los botones
+    this.firebaseSvc.getUserState().subscribe(user => {
+      this.estaLogueado = !!user;
+    });
+
     const mascotasFirebase$ = this.firebaseSvc.obtenerMascotas();
 
-    // 4. Combinamos los datos de la nube con tus filtros de búsqueda
     this.mascotasFiltradas$ = combineLatest([
       mascotasFirebase$,
       this.busqueda$,
@@ -62,7 +73,25 @@ export class MascotasPage implements OnInit {
     );
   }
 
-  // Funciones para actualizar los filtros cuando escribes o tocas un segmento
+  // --- FUNCIÓN PARA ELIMINAR ---
+  async confirmarEliminacion(id: string, nombre: string) {
+    const alert = await this.alertCtrl.create({
+      header: '¿Eliminar Mascota?',
+      message: `¿Estás seguro de que quieres eliminar a **${nombre}**? Esta acción no se puede deshacer.`,
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Eliminar',
+          role: 'destructive',
+          handler: () => {
+            this.firebaseSvc.eliminarMascota(id);
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
   onSearchChange(event: any) {
     this.busqueda$.next(event.detail.value || '');
   }

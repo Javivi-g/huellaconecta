@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Solicitudes Recibidas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2 style="color: var(--ion-text-color)">Interesados en adoptar</h2>
+
+  <ion-card *ngFor="let sol of (solicitudes$ | async)" class="solicitud-card">
+    <ion-card-header>
+      <ion-card-subtitle color="primary">Mascota: {{ sol.mascotaInteresada }}</ion-card-subtitle>
+      <ion-card-title>{{ sol.nombreSolicitante }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Correo:</strong> {{ sol.correo }}</p>
+      <p><strong>Teléfono:</strong> {{ sol.telefono }}</p>
+      <p><strong>Motivo:</strong> {{ sol.motivo }}</p>
+      <p style="font-size: 0.8em; margin-top: 10px;">Fecha: {{ sol.fecha | date:'short' }}</p>
+      
+      <ion-badge color="warning">{{ sol.estado }}</ion-badge>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="(solicitudes$ | async)?.length === 0" style="text-align: center; margin-top: 50px;">
+    <p>No hay solicitudes pendientes por ahora. 🐶</p>
+  </div>
+</ion-content>

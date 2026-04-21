@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
+import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules, withEnabledBlockingInitialNavigation } from '@angular/router'; 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
@@ -12,9 +12,18 @@ import { environment } from './environments/environment';
 
 bootstrapApplication(AppComponent, {
   providers: [
+    // Mantenemos la estrategia de Ionic para el rendimiento móvil
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
-    provideRouter(routes, withPreloading(PreloadAllModules)),
+    
+    // Configuración de rutas optimizada para evitar bloqueos visuales
+    provideRouter(
+      routes, 
+      withPreloading(PreloadAllModules),
+      withEnabledBlockingInitialNavigation() 
+    ),
+    
+    // Inicialización de Firebase
     provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
     provideAuth(() => getAuth()),
     provideFirestore(() => getFirestore()),

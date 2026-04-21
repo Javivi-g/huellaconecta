@@ -12,16 +12,28 @@
     <h1>Bienvenido</h1>
     <p>Ingresa para gestionar las mascotas.</p>
 
+    <!-- Añadimos 'name' para que NgModel funcione mejor en Android -->
     <ion-item lines="full" class="ion-margin-top">
       <ion-label position="stacked">Correo</ion-label>
-      <ion-input type="email" [(ngModel)]="email" placeholder="admin@correo.com"></ion-input>
+      <ion-input 
+        name="email"
+        type="email" 
+        [(ngModel)]="email" 
+        placeholder="admin@correo.com">
+      </ion-input>
     </ion-item>
 
     <ion-item lines="full" class="ion-margin-top">
       <ion-label position="stacked">Contraseña</ion-label>
-      <ion-input type="password" [(ngModel)]="password" placeholder="******"></ion-input>
+      <ion-input 
+        name="password"
+        type="password" 
+        [(ngModel)]="password" 
+        placeholder="******">
+      </ion-input>
     </ion-item>
 
+    <!-- Botón de acceso directo -->
     <ion-button expand="block" (click)="entrar()" class="ion-margin-top">
       ACCEDER
     </ion-button>

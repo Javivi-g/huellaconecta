@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, NgZone, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, ToastController, NavController } from '@ionic/angular';
+import { IonicModule, ToastController, NavController } from '@ionic/angular'; // Usaremos NavController de vuelta pero con zona
 import { FirebaseService } from '../../services/firebase';
 
 @Component({
@@ -12,52 +12,63 @@ import { FirebaseService } from '../../services/firebase';
   imports: [IonicModule, CommonModule, FormsModule]
 })
 export class LoginPage {
+  // Variables ligadas al [(ngModel)]
   email = '';
   password = '';
 
+  // Inyecciones individuales
   private firebaseSvc = inject(FirebaseService);
   private toastCtrl = inject(ToastController);
   private navCtrl = inject(NavController);
+  private zone = inject(NgZone);
+  private cdr = inject(ChangeDetectorRef);
+
+  constructor() {}
 
   async entrar() {
-    if (this.email && this.password) {
-      try {
-        // 1. Intentamos el inicio de sesión
-        await this.firebaseSvc.login(this.email, this.password);
-        
-        // 2. Mostramos mensaje de éxito
-        const toast = await this.toastCtrl.create({
-          message: '¡Bienvenido Administrador!',
-          duration: 1500,
-          color: 'success',
-          position: 'top'
-        });
-        await toast.present();
-
-        // 3. NAVEGACIÓN CRÍTICA PARA ANDROID:
-        // Usamos navigateRoot para limpiar el historial y forzar la carga del Home
-        // Esto evita que te quedes "pegado" en la pantalla de login.
-        await this.navCtrl.navigateRoot('/home', { animated: true, animationDirection: 'forward' });
-
-      } catch (error: any) {
-        console.error('Error de login:', error);
-        const toast = await this.toastCtrl.create({
-          message: 'Error: Credenciales no válidas',
-          duration: 2000,
-          color: 'danger',
-          position: 'top'
-        });
-        await toast.present();
-      }
-    } else {
-      // Si intenta entrar con campos vacíos
-      const toast = await this.toastCtrl.create({
-        message: 'Por favor, completa todos los campos',
-        duration: 2000,
-        color: 'warning',
-        position: 'top'
-      });
-      await toast.present();
+    // 1. Validación básica antes de llamar a Firebase
+    if (!this.email || !this.password) {
+      this.mostrarMensaje('Por favor, rellena todos los campos', 'warning');
+      return;
     }
+
+    try {
+      // 2. Intento de Login
+      console.log('Intentando login para:', this.email);
+      const res = await this.firebaseSvc.login(this.email, this.password);
+
+      if (res && res.user) {
+        this.mostrarMensaje('¡Bienvenido Administrador!', 'success');
+        
+        // 3. NAVEGACIÓN FORZADA (Zona + NavController)
+        this.zone.run(() => {
+          this.navCtrl.navigateRoot('/home', { animated: true });
+          this.cdr.detectChanges();
+        });
+      }
+
+    } catch (error: any) {
+      console.error('Error en el proceso de login:', error);
+      
+      // 4. MANEJO DE ERRORES VISIBLE
+      let mensaje = 'Error al intentar conectar';
+      if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+        mensaje = 'Correo o contraseña incorrectos';
+      }
+
+      this.mostrarMensaje(mensaje, 'danger');
+    }
+  }
+
+  // Función interna para asegurar que los mensajes SIEMPRE salgan
+  async mostrarMensaje(texto: string, color: string) {
+    const toast = await this.toastCtrl.create({
+      message: texto,
+      duration: 2000,
+      color: color,
+      position: 'top'
+    });
+    await toast.present();
+    this.cdr.detectChanges(); // Forzamos que el Toast se dibuje en el celular
   }
 }

@@ -3,13 +3,35 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Panel Administrador</ion-title>
+    <!-- Título dinámico según la acción -->
+    <ion-title>{{ idMascota ? 'Editar Mascota' : 'Agregar Mascota' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Agregar Nueva Mascota</h2>
+  
+  <!-- SECCIÓN DE CÁMARA -->
+  <div class="ion-text-center ion-padding-bottom">
+    <!-- Vista previa de la foto capturada -->
+    <div class="image-preview" *ngIf="nuevaMascota.imagen">
+      <img [src]="nuevaMascota.imagen" style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+    </div>
+    
+    <!-- Imagen por defecto si no hay foto -->
+    <div *ngIf="!nuevaMascota.imagen" class="ion-padding" style="background: var(--ion-color-step-100); border-radius: 15px; margin-bottom: 10px;">
+      <ion-icon name="image-outline" style="font-size: 60px; color: var(--ion-color-step-400);"></ion-icon>
+      <p>Sin foto seleccionada</p>
+    </div>
 
+    <ion-button expand="block" (click)="tomarFoto()" color="secondary" class="ion-margin-top">
+      <ion-icon name="camera-outline" slot="start"></ion-icon>
+      {{ nuevaMascota.imagen ? 'Cambiar Foto' : 'Tomar Foto Real' }}
+    </ion-button>
+  </div>
+
+  <hr style="opacity: 0.1; margin: 20px 0;">
+
+  <!-- FORMULARIO DE DATOS -->
   <ion-item>
     <ion-label position="stacked">Nombre</ion-label>
     <ion-input [(ngModel)]="nuevaMascota.nombre" placeholder="Ej: Bobby"></ion-input>
@@ -30,10 +52,12 @@
 
   <ion-item>
     <ion-label position="stacked">Descripción</ion-label>
-    <ion-textarea [(ngModel)]="nuevaMascota.descripcion" placeholder="Cuenta algo sobre la mascota..."></ion-textarea>
+    <ion-textarea [(ngModel)]="nuevaMascota.descripcion" rows="4" placeholder="Cuenta algo sobre la mascota..."></ion-textarea>
   </ion-item>
 
-  <ion-button expand="block" (click)="guardar()" class="ion-margin-top">
-    Guardar Mascota
+  <ion-button expand="block" (click)="guardar()" class="ion-margin-top" [disabled]="!nuevaMascota.nombre || !nuevaMascota.especie">
+    <ion-icon name="save-outline" slot="start"></ion-icon>
+    {{ idMascota ? 'Actualizar Cambios' : 'Guardar Mascota' }}
   </ion-button>
+
 </ion-content>

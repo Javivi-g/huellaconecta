@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="margin-top: 20%; text-align: center;">
+    <h1>Bienvenido</h1>
+    <p>Ingresa para gestionar las mascotas.</p>
+
+    <ion-item lines="full" class="ion-margin-top">
+      <ion-label position="stacked">Correo</ion-label>
+      <ion-input type="email" [(ngModel)]="email" placeholder="admin@correo.com"></ion-input>
+    </ion-item>
+
+    <ion-item lines="full" class="ion-margin-top">
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input type="password" [(ngModel)]="password" placeholder="******"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="entrar()" class="ion-margin-top">
+      ACCEDER
+    </ion-button>
+  </div>
+</ion-content>

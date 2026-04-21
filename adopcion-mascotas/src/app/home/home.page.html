@@ -16,8 +16,14 @@
       Ver mascotas
     </ion-button>
 
-    <ion-button expand="block" fill="outline" routerLink="/login">
+    <!-- SOLO se ve si NO estás logueado -->
+    <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login">
       Iniciar sesión
+    </ion-button>
+
+    <!-- SOLO se ve si YA ESTÁS logueado -->
+    <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()">
+      Cerrar sesión
     </ion-button>
   </div>
 
@@ -37,5 +43,13 @@
         y centrada en encontrar un hogar adecuado para cada mascota.
       </p>
     </div>
+  </div>
+
+  <!-- ZONA DE ADMINISTRADOR: Solo aparece si iniciaste sesión -->
+  <div *ngIf="estaLogueado" class="admin-section" style="margin-top: 50px; border-top: 1px solid #ccc; padding-top: 20px;">
+    <p style="text-align: center; font-size: 0.8em; color: gray;">Zona de Gestión</p>
+    <ion-button expand="block" color="danger" fill="clear" routerLink="/admin-mascotas">
+      Panel Administrador
+    </ion-button>
   </div>
 </ion-content>

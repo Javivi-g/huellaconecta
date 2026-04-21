@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Panel Administrador</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Agregar Nueva Mascota</h2>
+
+  <ion-item>
+    <ion-label position="stacked">Nombre</ion-label>
+    <ion-input [(ngModel)]="nuevaMascota.nombre" placeholder="Ej: Bobby"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Especie</ion-label>
+    <ion-select [(ngModel)]="nuevaMascota.especie" placeholder="Selecciona">
+      <ion-select-option value="Perro">Perro/a</ion-select-option>
+      <ion-select-option value="Gato">Gato/a</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Edad (años)</ion-label>
+    <ion-input type="number" [(ngModel)]="nuevaMascota.edad" placeholder="Ej: 2"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea [(ngModel)]="nuevaMascota.descripcion" placeholder="Cuenta algo sobre la mascota..."></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" (click)="guardar()" class="ion-margin-top">
+    Guardar Mascota
+  </ion-button>
+</ion-content>

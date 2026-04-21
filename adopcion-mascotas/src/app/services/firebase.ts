@@ -2,22 +2,48 @@ import { Injectable, inject } from '@angular/core';
 import { Firestore, collection, addDoc, collectionData } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
+// --- NUEVOS IMPORTS PARA LOGIN ---
+import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/fire/auth';
+
 @Injectable({
   providedIn: 'root'
 })
 export class FirebaseService {
-  // Inyectamos la base de datos Firestore
   private firestore = inject(Firestore);
+  
+  // Inyectamos el módulo de Autenticación
+  private auth = inject(Auth); 
 
   constructor() { }
 
-  // Función para guardar una mascota nueva
+  // ==========================================
+  // FUNCIONES DE AUTENTICACIÓN
+  // ==========================================
+
+  // Iniciar sesión con correo y clave
+  login(email: string, pass: string) {
+    return signInWithEmailAndPassword(this.auth, email, pass);
+  }
+
+  // Cerrar sesión
+  logout() {
+    return signOut(this.auth);
+  }
+
+  // Observa si el usuario está conectado o no
+  getUserState() {
+    return authState(this.auth);
+  }
+
+  // ==========================================
+  // FUNCIONES DE MASCOTAS (Tus funciones actuales)
+  // ==========================================
+
   crearMascota(mascota: any) {
     const mascotaRef = collection(this.firestore, 'mascotas');
     return addDoc(mascotaRef, mascota);
   }
 
-  // Función para traer la lista de todas las mascotas
   obtenerMascotas(): Observable<any[]> {
     const mascotaRef = collection(this.firestore, 'mascotas');
     return collectionData(mascotaRef, { idField: 'id' }) as Observable<any[]>;

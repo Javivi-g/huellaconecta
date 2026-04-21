@@ -2,10 +2,13 @@ h1 {
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 8px;
+  /* Se adapta a negro en luz y blanco en oscuro */
+  color: var(--ion-text-color);
 }
 
 .intro {
-  color: #4b5563;
+  /* Un color intermedio que se ve bien en ambos fondos */
+  color: var(--ion-color-step-600, #666);
   margin-bottom: 18px;
 }
 
@@ -17,11 +20,14 @@ ion-segment {
   margin-bottom: 18px;
 }
 
+/* --- ESTILOS DE LA TARJETA ADAPTATIVA --- */
 .pet-card {
+  /* Fondo automático según el tema del celular */
+  --background: var(--ion-card-background, var(--ion-item-background, #fff));
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .pet-image {
@@ -34,15 +40,24 @@ ion-segment {
 ion-card-title {
   font-size: 24px;
   font-weight: 700;
+  /* Color de texto adaptativo */
+  color: var(--ion-text-color) !important;
 }
 
 ion-card-content p {
   margin-bottom: 10px;
-  color: #374151;
+  /* Color de párrafo adaptativo */
+  color: var(--ion-text-color) !important;
+  opacity: 0.9;
+}
+
+/* Resaltamos las etiquetas (Especie, Edad) con el color primario de tu app */
+ion-card-content strong {
+  color: var(--ion-color-primary);
 }
 
 .sin-resultados {
   text-align: center;
-  color: #6b7280;
+  color: var(--ion-color-step-500);
   margin: 20px 0;
 }

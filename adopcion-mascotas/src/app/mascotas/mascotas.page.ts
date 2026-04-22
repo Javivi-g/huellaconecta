@@ -1,5 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { NgFor, NgIf, AsyncPipe, JsonPipe } from '@angular/common'; // Solo una línea limpia aquí
+import { Component, OnInit, inject, NgZone } from '@angular/core'; // Añadimos NgZone
+import { NgFor, NgIf, AsyncPipe, JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 import { FirebaseService } from '../services/firebase'; 
 import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 import { addIcons } from 'ionicons'; 
-import { trashOutline, createOutline } from 'ionicons/icons';
+import { trashOutline, createOutline, pawOutline, locationOutline } from 'ionicons/icons'; // Añadimos iconos del nuevo diseño
 
 @Component({
   selector: 'app-mascotas',
@@ -30,20 +30,34 @@ export class MascotasPage implements OnInit {
   
   private firebaseSvc = inject(FirebaseService);
   private alertCtrl = inject(AlertController); 
+  private zone = inject(NgZone); // Inyectamos NgZone para refrescar la vista en Android
 
   busqueda$ = new BehaviorSubject<string>('');
   filtroEspecie$ = new BehaviorSubject<string>('todas');
   
   mascotasFiltradas$!: Observable<any[]>;
+  
   estaLogueado = false;
+  esAdmin = false;
 
   constructor() {
-    addIcons({ trashOutline, createOutline });
+    addIcons({ trashOutline, createOutline, pawOutline, locationOutline });
   }
 
   ngOnInit() {
+    // 🛡️ LÓGICA DE PERMISOS
     this.firebaseSvc.getUserState().subscribe(user => {
-      this.estaLogueado = !!user;
+      this.zone.run(async () => {
+        this.estaLogueado = !!user;
+
+        if (user) {
+          // Buscamos el rol en la colección 'usuarios' que creamos en Firestore
+          const userData: any = await this.firebaseSvc.getDocument(`usuarios/${user.uid}`);
+          this.esAdmin = userData?.role === 'admin';
+        } else {
+          this.esAdmin = false;
+        }
+      });
     });
 
     const mascotasFirebase$ = this.firebaseSvc.obtenerMascotas();

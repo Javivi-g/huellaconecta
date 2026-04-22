@@ -11,7 +11,6 @@ import {
 } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
-// 1. Agregamos 'pawOutline' a los iconos importados
 import { addCircleOutline, mailOutline, pawOutline } from 'ionicons/icons'; 
 import { FirebaseService } from '../services/firebase';
 
@@ -38,16 +37,32 @@ export class HomePage implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   
   estaLogueado = false;
+  esAdmin = false;
 
   constructor() {
-    // 2. Registramos 'pawOutline' para que el icono de la huella funcione
     addIcons({ addCircleOutline, mailOutline, pawOutline });
   }
 
   ngOnInit() {
     this.firebaseSvc.getUserState().subscribe(user => {
-      this.zone.run(() => {
+      this.zone.run(async () => {
         this.estaLogueado = !!user;
+
+        if (user) {
+          try {
+            const userData: any = await this.firebaseSvc.getDocument(`usuarios/${user.uid}`);
+            
+            // 🛡️ Si el campo 'role' es exactamente 'admin', habilitamos la zona
+            this.esAdmin = userData?.role === 'admin';
+          } catch (error) {
+            console.error("Error obteniendo rol:", error);
+            this.esAdmin = false;
+          }
+        } else {
+          // Si no hay usuario, nadie es admin
+          this.esAdmin = false;
+        }
+
         this.cdr.detectChanges();
       });
     });
@@ -56,6 +71,7 @@ export class HomePage implements OnInit {
   async salir() {
     try {
       await this.firebaseSvc.logout();
+      this.esAdmin = false;
       this.cdr.detectChanges();
     } catch (error) {
       console.error('Error al cerrar sesión', error);

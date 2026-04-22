@@ -1,6 +1,6 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>AdoptaYa</ion-title>
+    <ion-title>HuellaConecta</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -36,7 +36,7 @@
       </ion-segment-button>
     </ion-segment>
 
-    <!-- 🛠️ EL CAMBIO ESTÁ AQUÍ: Contenedor tipo Grid -->
+    <!-- Contenedor tipo Grid -->
     <div class="pet-grid">
       <ion-card *ngFor="let mascota of (mascotasFiltradas$ | async)" class="pet-card">
         
@@ -63,12 +63,18 @@
             VER DETALLE
           </ion-button>
 
-          <!-- Acciones de Administrador -->
-          <div *ngIf="estaLogueado" class="admin-actions">
-            <ion-button fill="clear" color="warning" [routerLink]="['/admin-mascotas']" [queryParams]="{ datos: mascota | json }">
+          <div *ngIf="estaLogueado && esAdmin" class="admin-actions">
+            <ion-button 
+              fill="clear" 
+              color="warning" 
+              [routerLink]="['/admin-mascotas']" 
+              [queryParams]="{ datos: mascota | json }">
               <ion-icon name="create-outline" slot="icon-only"></ion-icon>
             </ion-button>
-            <ion-button fill="clear" color="danger" (click)="confirmarEliminacion(mascota.id, mascota.nombre)">
+            <ion-button 
+              fill="clear" 
+              color="danger" 
+              (click)="confirmarEliminacion(mascota.id, mascota.nombre)">
               <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
             </ion-button>
           </div>

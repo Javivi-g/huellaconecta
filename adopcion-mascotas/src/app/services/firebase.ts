@@ -6,7 +6,9 @@ import {
   collectionData, 
   doc, 
   updateDoc, 
-  deleteDoc 
+  deleteDoc,
+  getDoc,       // 👈 Añadido para leer documentos individuales
+  getFirestore  // 👈 Añadido para obtener la instancia de la base de datos
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
@@ -38,6 +40,15 @@ export class FirebaseService {
     return authState(this.auth);
   }
 
+  /**
+   * 🚀 NUEVA FUNCIÓN: Obtiene un documento específico (Útil para ROLES)
+   * @param path Ruta del documento, ej: 'usuarios/UID_DEL_USUARIO'
+   */
+  async getDocument(path: string) {
+    const snap = await getDoc(doc(getFirestore(), path));
+    return snap.exists() ? snap.data() : null;
+  }
+
   // ==========================================
   // 2. FUNCIONES DE MASCOTAS (CRUD Completo)
   // ==========================================
@@ -52,13 +63,11 @@ export class FirebaseService {
     return collectionData(mascotaRef, { idField: 'id' }) as Observable<any[]>;
   }
 
-  // Función para editar una mascota
   actualizarMascota(id: string, mascota: any) {
     const mascotaDocRef = doc(this.firestore, `mascotas/${id}`);
     return updateDoc(mascotaDocRef, mascota);
   }
 
-  // Función para borrar una mascota
   eliminarMascota(id: string) {
     const mascotaDocRef = doc(this.firestore, `mascotas/${id}`);
     return deleteDoc(mascotaDocRef);
@@ -78,7 +87,6 @@ export class FirebaseService {
     return collectionData(solicitudesRef, { idField: 'id' }) as Observable<any[]>;
   }
 
-  // Opcional: Función para borrar una solicitud (cuando ya se procesó)
   eliminarSolicitud(id: string) {
     const solicitudDocRef = doc(this.firestore, `solicitudes/${id}`);
     return deleteDoc(solicitudDocRef);

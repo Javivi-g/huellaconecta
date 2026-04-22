@@ -1,6 +1,5 @@
 <ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar>
-    <!-- 🐾 Nombre de la app en la barra superior -->
     <ion-title>HuellaConecta</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,9 +8,7 @@
   <div class="main-container">
     
     <div class="hero-text">
-      <!-- 🏷️ Etiqueta de marca sobre el título -->
       <span class="app-tagline">HUELLACONECTA</span>
-      
       <h1>Encuentra a tu nuevo mejor amigo</h1>
       <p>
         Explora mascotas disponibles, revisa sus detalles y conoce una forma
@@ -50,7 +47,8 @@
       </div>
     </div>
 
-    <div *ngIf="estaLogueado" class="admin-section">
+    <!-- 🛠️ CAMBIO CLAVE: Solo se muestra si esAdmin es verdadero -->
+    <div *ngIf="estaLogueado && esAdmin" class="admin-section">
       <p class="admin-label">Zona de Gestión Administrativa</p>
       
       <ion-button expand="block" color="danger" fill="outline" routerLink="/admin-mascotas">
@@ -64,7 +62,6 @@
       </ion-button>
     </div>
 
-    <!-- 📝 Pie de página opcional -->
     <p class="footer-text">HuellaConecta © 2024 - Adopción Responsable</p>
 
   </div>

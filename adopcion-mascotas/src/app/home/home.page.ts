@@ -7,11 +7,12 @@ import {
   IonTitle,
   IonContent,
   IonButton,
-  IonIcon // Añadido para evitar errores en el header
+  IonIcon
 } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
-import { addCircleOutline, mailOutline } from 'ionicons/icons';
+// 1. Agregamos 'pawOutline' a los iconos importados
+import { addCircleOutline, mailOutline, pawOutline } from 'ionicons/icons'; 
 import { FirebaseService } from '../services/firebase';
 
 @Component({
@@ -25,7 +26,7 @@ import { FirebaseService } from '../services/firebase';
     IonTitle, 
     IonContent, 
     IonButton, 
-    IonIcon, // Registramos IonButtons para el Toolbar
+    IonIcon,
     RouterLink,
     CommonModule
   ],
@@ -39,16 +40,15 @@ export class HomePage implements OnInit {
   estaLogueado = false;
 
   constructor() {
-    // Registramos los iconos que usas en los botones de Admin
-    addIcons({ addCircleOutline, mailOutline });
+    // 2. Registramos 'pawOutline' para que el icono de la huella funcione
+    addIcons({ addCircleOutline, mailOutline, pawOutline });
   }
 
   ngOnInit() {
     this.firebaseSvc.getUserState().subscribe(user => {
-      // Sincronizamos con la zona de Angular para actualizar la interfaz en Android
       this.zone.run(() => {
         this.estaLogueado = !!user;
-        this.cdr.detectChanges(); // Forzamos el refresco para mostrar la zona Admin
+        this.cdr.detectChanges();
       });
     });
   }
@@ -56,7 +56,6 @@ export class HomePage implements OnInit {
   async salir() {
     try {
       await this.firebaseSvc.logout();
-      // Refrescamos la vista inmediatamente tras el logout
       this.cdr.detectChanges();
     } catch (error) {
       console.error('Error al cerrar sesión', error);

@@ -25,10 +25,22 @@ ion-content {
   text-align: center;
   padding: 20px 0;
 
+  /* 🏷️ Estilo para la nueva etiqueta HuellaConecta */
+  .app-tagline {
+    color: #{$azul-profesional};
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 5px;
+    opacity: 0.8;
+  }
+
   h1 {
     color: #{$negro-titulos} !important;
     font-size: 2.2rem;
     font-weight: 800;
+    margin-top: 5px !important; /* Ajuste para que no choque con la etiqueta */
     margin-bottom: 15px;
   }
 
@@ -102,12 +114,26 @@ ion-content {
   }
 }
 
-/* --- MODO OSCURO (CORREGIDO SEGÚN TUS COLORES) --- */
+/* 📝 Estilo para el pie de página */
+.footer-text {
+  text-align: center;
+  color: #888;
+  font-size: 0.8rem;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+/* --- MODO OSCURO (MANTENIENDO TUS COLORES) --- */
 @media (prefers-color-scheme: dark) {
   ion-content { 
-    --background: #121212 !important; /* Volvemos al gris oscuro mate que te gustaba */
+    --background: #121212 !important; 
   }
   
+  .app-tagline {
+    color: #ffffff;
+    opacity: 0.6;
+  }
+
   .hero-text h1, .info-card h2 {
     color: #ffffff !important;
   }
@@ -117,7 +143,7 @@ ion-content {
   }
 
   .info-card {
-    background: #1e1e1e; /* Fondo de tarjeta suave para el modo oscuro */
+    background: #1e1e1e; 
     border: 1px solid #333;
   }
 

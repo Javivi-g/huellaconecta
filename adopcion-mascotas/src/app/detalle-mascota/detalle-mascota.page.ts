@@ -4,8 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
   IonCard, IonImg,
-  IonButtons, IonBackButton, IonSpinner, 
-  IonBadge
+  IonButtons, IonBackButton, IonSpinner
 } from '@ionic/angular/standalone';
 
 // Importamos lo necesario de Firebase
@@ -20,8 +19,7 @@ import { Firestore, doc, getDoc } from '@angular/fire/firestore';
     NgIf, CommonModule, RouterLink,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
     IonCard, IonImg,
-    IonButtons, IonBackButton, IonSpinner, 
-    IonBadge
+    IonButtons, IonBackButton, IonSpinner
   ],
 })
 export class DetalleMascotaPage implements OnInit {

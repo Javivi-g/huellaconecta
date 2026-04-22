@@ -1,4 +1,4 @@
-/* --- PALETA DE COLORES --- */
+/* --- PALETA DE COLORES (TUS ORIGINALES) --- */
 $azul-profesional: #1a4d8c;
 $crema-suave: #f9f7f2;
 $negro-titulos: #000000;
@@ -15,9 +15,12 @@ ion-content {
   --background: #{$crema-suave} !important;
 }
 
+/* 🛠️ CONFIGURACIÓN RESPONSIVA */
 .main-container {
   padding: 16px;
-  padding-bottom: 80px; // Espacio para flechas de Android
+  padding-bottom: 80px;
+  max-width: 800px; /* Ancho máximo para que no se estire en PC */
+  margin: 0 auto;    /* Centra el bloque en la pantalla */
 }
 
 .section-title {
@@ -83,7 +86,7 @@ ion-content {
 
     .badge-estado {
       --background: #fff3e0;
-      color: #e65100; // Estilo naranja para "Pendiente"
+      color: #e65100;
       font-weight: 700;
       border-radius: 6px;
     }
@@ -98,14 +101,14 @@ ion-content {
   p { font-size: 1.1rem; margin-top: 10px; }
 }
 
-/* --- MODO OSCURO --- */
+/* --- MODO OSCURO (ORIGINAL CORREGIDO) --- */
 @media (prefers-color-scheme: dark) {
-  ion-content { --background: #000000 !important; }
+  ion-content { --background: #121212 !important; }
 
   .section-title { color: #ffffff !important; }
 
   .solicitud-card {
-    background: #1a1a1a;
+    background: #1e1e1e;
     border: 1px solid #333333;
 
     ion-card-title { color: #ffffff !important; }

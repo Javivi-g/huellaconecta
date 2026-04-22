@@ -4,57 +4,61 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="home-content ion-padding">
-  <div class="hero-text">
-    <h1>Encuentra a tu nuevo mejor amigo</h1>
-    <p>
-      Explora mascotas disponibles, revisa sus detalles y conoce una forma
-      simple de gestionar futuras solicitudes de adopción.
-    </p>
-
-    <!-- TUS BOTONES ORIGINALES -->
-    <ion-button expand="block" routerLink="/mascotas" class="btn-azul">
-      Ver mascotas
-    </ion-button>
-
-    <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login" class="btn-outline">
-      Iniciar sesión
-    </ion-button>
-
-    <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()" class="btn-danger-outline">
-      Cerrar sesión
-    </ion-button>
-  </div>
-
-  <div class="info-section">
-    <div class="info-card">
-      <h2>¿Qué puedes hacer?</h2>
-      <p>
-        Puedes buscar mascotas, revisar su información y avanzar luego
-        hacia un proceso de adopción más ordenado.
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h2>Adopción responsable</h2>
-      <p>
-        La app está pensada para apoyar una experiencia clara, simple
-        y centrada en encontrar un hogar adecuado para cada mascota.
-      </p>
-    </div>
-  </div>
-
-  <div *ngIf="estaLogueado" class="admin-section">
-    <p class="admin-label">Zona de Gestión Administrativa</p>
+<ion-content [fullscreen]="true" class="home-content">
+  <!-- 🛠️ Contenedor para centrar el contenido en PC -->
+  <div class="main-container">
     
-    <ion-button expand="block" color="danger" fill="outline" routerLink="/admin-mascotas">
-      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
-      Agregar Mascota
-    </ion-button>
+    <div class="hero-text">
+      <h1>Encuentra a tu nuevo mejor amigo</h1>
+      <p>
+        Explora mascotas disponibles, revisa sus detalles y conoce una forma
+        simple de gestionar futuras solicitudes de adopción.
+      </p>
 
-    <ion-button expand="block" color="tertiary" fill="outline" routerLink="/admin-solicitudes" class="ion-margin-top">
-      <ion-icon name="mail-outline" slot="start"></ion-icon>
-      Ver Solicitudes
-    </ion-button>
+      <ion-button expand="block" routerLink="/mascotas" class="btn-azul">
+        Ver mascotas
+      </ion-button>
+
+      <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login" class="btn-outline">
+        Iniciar sesión
+      </ion-button>
+
+      <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()" class="btn-danger-outline">
+        Cerrar sesión
+      </ion-button>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <h2>¿Qué puedes hacer?</h2>
+        <p>
+          Puedes buscar mascotas, revisar su información y avanzar luego
+          hacia un proceso de adopción más ordenado.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>Adopción responsable</h2>
+        <p>
+          La app está pensada para apoyar una experiencia clara, simple
+          y centrada en encontrar un hogar adecuado para cada mascota.
+        </p>
+      </div>
+    </div>
+
+    <div *ngIf="estaLogueado" class="admin-section">
+      <p class="admin-label">Zona de Gestión Administrativa</p>
+      
+      <ion-button expand="block" color="danger" fill="outline" routerLink="/admin-mascotas">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Agregar Mascota
+      </ion-button>
+
+      <ion-button expand="block" color="tertiary" fill="outline" routerLink="/admin-solicitudes" class="ion-margin-top">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        Ver Solicitudes
+      </ion-button>
+    </div>
+
   </div>
 </ion-content>

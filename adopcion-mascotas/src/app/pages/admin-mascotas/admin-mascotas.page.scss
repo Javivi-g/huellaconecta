@@ -1,4 +1,4 @@
-/* --- PALETA DE COLORES --- */
+/* --- PALETA DE COLORES (ORIGINALES) --- */
 $azul-profesional: #1a4d8c;
 $crema-suave: #f9f7f2;
 $negro-titulos: #000000;
@@ -8,10 +8,17 @@ ion-toolbar {
   --background: #{$azul-profesional};
   --color: #ffffff;
   --border-width: 0;
+  ion-back-button { --color: #ffffff; }
 }
 
 ion-content {
   --background: #{$crema-suave} !important;
+}
+
+/* 🛠️ CONFIGURACIÓN RESPONSIVA */
+.main-container {
+  max-width: 600px; /* Ancho máximo para que el formulario no se estire en PC */
+  margin: 0 auto;    /* Centra el formulario en la pantalla */
 }
 
 /* --- SECCIÓN DE IMAGEN --- */
@@ -51,28 +58,23 @@ ion-content {
   --border-radius: 10px;
   margin-bottom: 12px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-  border: 1px solid #e0e0e0; // Borde sutil para que se vea en el crema
+  border: 1px solid #e0e0e0;
 
   ion-label {
     color: #{$negro-titulos} !important;
     font-weight: 700 !important;
     font-size: 0.95rem;
     margin-bottom: 8px !important;
-    opacity: 1 !important;
   }
 
   ion-input, ion-textarea, ion-select {
-    --color: #{$gris-textos} !important;
     color: #{$gris-textos} !important;
     font-weight: 500;
-    
-    /* Arreglo para el texto de ejemplo (Placeholder) */
-    --placeholder-color: #999999 !important;
-    --placeholder-opacity: 1;
+    --placeholder-color: #999999;
   }
 }
 
-/* --- BOTÓN GUARDAR (AZUL FUERTE) --- */
+/* --- BOTÓN GUARDAR --- */
 .btn-guardar {
   --background: #{$azul-profesional} !important;
   --color: #ffffff !important;
@@ -80,11 +82,10 @@ ion-content {
   height: 52px;
   font-weight: 700;
   margin-top: 20px;
-  margin-bottom: 60px;
-  opacity: 1 !important; // Asegura que no se vea pálido
+  margin-bottom: 60px; /* Espacio para flechas de Android */
 }
 
-/* --- MODO OSCURO (PROFESIONAL) --- */
+/* --- MODO OSCURO (ORIGINAL CORREGIDO) --- */
 @media (prefers-color-scheme: dark) {
   ion-content { --background: #121212 !important; }
   
@@ -95,21 +96,12 @@ ion-content {
   }
 
   .custom-item {
-    --background: #1e1e1e !important; // Fondo oscuro para los campos
+    --background: #1e1e1e !important;
     border: 1px solid #333333;
-    
     ion-label { color: #ffffff !important; }
-    
     ion-input, ion-textarea, ion-select {
-      --color: #ffffff !important;
       color: #ffffff !important;
-      --placeholder-color: #777777 !important;
+      --placeholder-color: #777777;
     }
-  }
-
-  .btn-guardar {
-    --background: #{$azul-profesional} !important;
-    --color: #ffffff !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
   }
 }

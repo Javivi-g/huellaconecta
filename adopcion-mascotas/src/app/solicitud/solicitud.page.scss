@@ -1,4 +1,4 @@
-/* --- PALETA DE COLORES --- */
+/* --- PALETA DE COLORES (TUS ORIGINALES) --- */
 $azul-profesional: #1a4d8c;
 $crema-suave: #f9f7f2;
 $negro-titulos: #000000;
@@ -14,6 +14,12 @@ ion-toolbar {
 
 ion-content {
   --background: #{$crema-suave} !important;
+}
+
+/* 🛠️ CONFIGURACIÓN RESPONSIVA */
+.main-container {
+  max-width: 600px; /* Ancho máximo para el formulario en PC */
+  margin: 0 auto;    /* Centra el formulario en la pantalla */
 }
 
 .main-wrapper {
@@ -78,7 +84,7 @@ ion-content {
 /* --- BOTONES --- */
 .actions-wrapper {
   margin-top: 20px;
-  margin-bottom: 60px; // Espacio para flechas de Android
+  margin-bottom: 60px;
 }
 
 .btn-enviar {
@@ -96,7 +102,7 @@ ion-content {
   margin-top: 5px;
 }
 
-/* --- MODO OSCURO --- */
+/* --- MODO OSCURO (ORIGINAL CORREGIDO) --- */
 @media (prefers-color-scheme: dark) {
   ion-content { --background: #121212 !important; }
 

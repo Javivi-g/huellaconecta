@@ -1,19 +1,24 @@
-/* --- PALETA DE COLORES --- */
+/* --- PALETA DE COLORES (ORIGINALES) --- */
 $azul-profesional: #1a4d8c;
 $crema-suave: #f9f7f2;
 $negro-titulos: #000000;
 $gris-textos: #444444;
 
 ion-toolbar {
-  /* Azul profesional para el header */
   --background: #{$azul-profesional};
   --color: #ffffff;
   --border-width: 0;
 }
 
 ion-content {
-  /* Fondo crema suave */
   --background: #{$crema-suave} !important;
+}
+
+/* 🛠️ CONFIGURACIÓN PARA EVITAR ESTIRAMIENTO EN PC */
+.main-container {
+  padding: 20px 16px 80px 16px;
+  max-width: 800px; /* Límite de ancho para que no se estire */
+  margin: 0 auto;    /* Centra el contenido en el medio de la pantalla */
 }
 
 .hero-text {
@@ -84,7 +89,7 @@ ion-content {
 /* --- SECCIÓN ADMIN --- */
 .admin-section {
   margin-top: 40px;
-  padding-bottom: 60px; // Espacio para flechas de Android
+  padding-bottom: 60px;
 
   .admin-label {
     text-align: center;
@@ -97,24 +102,32 @@ ion-content {
   }
 }
 
-/* --- MODO OSCURO AUTOMÁTICO --- */
+/* --- MODO OSCURO (CORREGIDO SEGÚN TUS COLORES) --- */
 @media (prefers-color-scheme: dark) {
-  ion-content { --background: #000000 !important; }
+  ion-content { 
+    --background: #121212 !important; /* Volvemos al gris oscuro mate que te gustaba */
+  }
   
   .hero-text h1, .info-card h2 {
-    color: #ffffff !important; // Blanco marcado
+    color: #ffffff !important;
   }
   
   .hero-text p, .info-card p {
-    color: #e0e0e0 !important; // Blanco suave
+    color: #e0e0e0 !important;
   }
 
   .info-card {
-    background: #1a1a1a;
+    background: #1e1e1e; /* Fondo de tarjeta suave para el modo oscuro */
+    border: 1px solid #333;
   }
 
   .btn-outline {
     --color: #ffffff !important;
     --border-color: #ffffff !important;
+  }
+
+  .search-box ion-searchbar {
+    --background: #252525;
+    --color: white;
   }
 }

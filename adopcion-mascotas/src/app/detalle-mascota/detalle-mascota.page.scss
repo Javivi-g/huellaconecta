@@ -1,4 +1,3 @@
-/* --- PALETA DE COLORES --- */
 $azul-profesional: #1a4d8c;
 $crema-suave: #f9f7f2;
 $negro-titulos: #000000;
@@ -8,14 +7,15 @@ ion-toolbar {
   --background: #{$azul-profesional};
   --color: #ffffff;
   --border-width: 0;
-  
-  ion-back-button {
-    --color: #ffffff;
-  }
+  ion-back-button { --color: #ffffff; }
 }
-
 ion-content {
   --background: #{$crema-suave} !important;
+}
+.main-container {
+  max-width: 800px;
+  margin: 0 auto; 
+  padding-bottom: 50px;
 }
 
 .detail-card {
@@ -35,15 +35,13 @@ ion-content {
     ion-img {
       width: 100%;
       height: auto;
-      max-height: 450px; // Evita que fotos muy largas ocupen toda la pantalla
-      object-fit: cover; // Llena el espacio de forma profesional
+      max-height: 450px;
+      object-fit: cover;
     }
   }
-
   .info-wrapper {
     padding: 16px;
   }
-
   .pet-name {
     color: #{$negro-titulos} !important;
     font-size: 2.2rem;
@@ -56,7 +54,6 @@ ion-content {
     display: flex;
     gap: 8px;
     margin-bottom: 16px;
-
     ion-badge {
       font-weight: 600;
       border-radius: 4px;
@@ -72,7 +69,6 @@ ion-content {
       font-size: 1.1rem;
       margin-bottom: 10px;
       line-height: 1.4;
-      
       strong {
         color: #{$negro-titulos} !important;
         font-weight: 700;
@@ -85,7 +81,6 @@ ion-content {
 .botones-container {
   padding: 0 16px;
   margin-bottom: 60px;
-
   .main-button {
     --background: #{$azul-profesional};
     --border-radius: 8px;
@@ -93,17 +88,14 @@ ion-content {
     font-weight: 700;
     margin-bottom: 10px;
   }
-
   .secondary-button {
     --color: #{$azul-profesional};
     font-weight: 700;
   }
 }
 
-/* --- MODO OSCURO --- */
 @media (prefers-color-scheme: dark) {
-  ion-content { --background: #000000 !important; }
-  
+  ion-content { --background: #121212 !important; }
   .detail-card {
     background: #1a1a1a;
     .pet-name, .description-section p, .description-section p strong {
@@ -120,6 +112,5 @@ ion-content {
   margin-top: 80px;
   p { color: #888; }
 }
-
 .fade-in { animation: fadeIn 0.3s ease-in; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

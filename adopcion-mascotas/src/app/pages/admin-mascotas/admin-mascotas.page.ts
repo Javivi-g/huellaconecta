@@ -12,7 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { addIcons } from 'ionicons';
-import { cameraOutline, imageOutline } from 'ionicons/icons';
+import { cameraOutline, imageOutline, saveOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-admin-mascotas',
@@ -46,7 +46,7 @@ export class AdminMascotasPage implements OnInit {
   };
 
   constructor() {
-    addIcons({ cameraOutline, imageOutline });
+    addIcons({ cameraOutline, imageOutline, saveOutline });
   }
 
   ngOnInit() {
@@ -54,7 +54,7 @@ export class AdminMascotasPage implements OnInit {
     if (data) {
       const mascotaParaEditar = JSON.parse(data);
       this.idMascota = mascotaParaEditar.id;
-      this.nuevaMascota = mascotaParaEditar;
+      this.nuevaMascota = { ...mascotaParaEditar };
     }
   }
 
@@ -81,15 +81,16 @@ export class AdminMascotasPage implements OnInit {
     }
 
     try {
-      // 1. Intentamos la subida
+      const datosASubir = { ...this.nuevaMascota };
+      // Quitamos el ID si existe para que Firebase no dé error
+      if (this.idMascota) delete (datosASubir as any).id;
+
       if (this.idMascota) {
-        await this.firebaseSvc.actualizarMascota(this.idMascota, this.nuevaMascota);
+        await this.firebaseSvc.actualizarMascota(this.idMascota, datosASubir);
       } else {
-        await this.firebaseSvc.crearMascota(this.nuevaMascota);
+        await this.firebaseSvc.crearMascota(datosASubir);
       }
 
-      // 2. Si la subida fue exitosa, ejecutamos el aviso y la salida
-      // Usamos zone.run para "despertar" a la aplicación
       this.zone.run(async () => {
         await this.mostrarToast('¡Guardado con éxito!', 'success');
         this.navCtrl.back(); 
@@ -97,9 +98,7 @@ export class AdminMascotasPage implements OnInit {
 
     } catch (error) {
       console.error(error);
-      this.zone.run(() => {
-        this.mostrarToast('Error al guardar en la nube', 'danger');
-      });
+      this.mostrarToast('Error al guardar', 'danger');
     }
   }
 

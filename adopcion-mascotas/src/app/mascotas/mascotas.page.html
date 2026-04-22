@@ -1,86 +1,83 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <ion-title>Mascotas disponibles</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>AdoptaYa</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <h1>Mascotas en adopción</h1>
-  <p class="intro">
-    Estas son algunas mascotas disponibles para encontrar un nuevo hogar.
-  </p>
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    
+    <div class="header-section">
+      <h1>Mascotas disponibles</h1>
+      <p class="count-label" *ngIf="(mascotasFiltradas$ | async) as lista">
+        {{ lista.length }} amigos esperando por ti
+      </p>
+    </div>
 
-  <ion-searchbar
-    (ionInput)="onSearchChange($event)"
-    placeholder="Buscar por nombre">
-  </ion-searchbar>
+    <!-- Barra de búsqueda -->
+    <div class="search-box">
+      <ion-searchbar
+        (ionInput)="onSearchChange($event)"
+        placeholder="¿A quién buscas?"
+        mode="ios">
+      </ion-searchbar>
+    </div>
 
-  <ion-segment (ionChange)="onFilterChange($event)" value="todas">
-    <ion-segment-button value="todas">
-      <ion-label>Todas</ion-label>
-    </ion-segment-button>
+    <!-- Filtros -->
+    <ion-segment (ionChange)="onFilterChange($event)" value="todas" mode="md" class="custom-filter">
+      <ion-segment-button value="todas">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Perro">
+        <ion-label>Perros</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Gato">
+        <ion-label>Gatos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
 
-    <ion-segment-button value="Perro">
-      <ion-label>Perros</ion-label>
-    </ion-segment-button>
-
-    <ion-segment-button value="Gato">
-      <ion-label>Gatos</ion-label>
-    </ion-segment-button>
-  </ion-segment>
-
-  <ion-card *ngFor="let mascota of (mascotasFiltradas$ | async)" class="pet-card">
-    <img [src]="mascota.imagen || 'assets/mascotas/placeholder.jpg'" alt="Mascota" class="pet-image">
-
-    <ion-card-header>
-      <ion-card-title>{{ mascota.nombre }}</ion-card-title>
-    </ion-card-header>
-
-    <ion-card-content>
-      <p><strong>Especie:</strong> {{ mascota.especie }}</p>
-      <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
-      <p>{{ mascota.descripcion }}</p>
-
-      <ion-button
-        expand="block"
-        [routerLink]="['/mascotas', mascota.id]">
-        Ver detalle
-      </ion-button>
-
-      <!-- SECCIÓN DE ADMINISTRACIÓN: Gestión de Mascotas -->
-      <div *ngIf="estaLogueado" class="admin-actions" style="margin-top: 10px; display: flex; gap: 8px;">
+    <!-- 🛠️ EL CAMBIO ESTÁ AQUÍ: Contenedor tipo Grid -->
+    <div class="pet-grid">
+      <ion-card *ngFor="let mascota of (mascotasFiltradas$ | async)" class="pet-card">
         
-        <!-- BOTÓN EDITAR: Envía los datos actuales al formulario -->
-        <ion-button 
-          fill="outline" 
-          color="warning" 
-          style="flex: 1;"
-          [routerLink]="['/admin-mascotas']"
-          [queryParams]="{ datos: mascota | json }">
-          <ion-icon name="create-outline" slot="start"></ion-icon>
-          Editar
-        </ion-button>
+        <div class="image-container" [routerLink]="['/mascotas', mascota.id]">
+          <img [src]="mascota.imagen || 'assets/mascotas/placeholder.jpg'" class="pet-image">
+          <div class="name-overlay">
+            <h3>{{ mascota.nombre }}</h3>
+          </div>
+        </div>
 
-        <!-- BOTÓN ELIMINAR -->
-        <ion-button 
-          fill="outline" 
-          color="danger" 
-          style="flex: 1;"
-          (click)="confirmarEliminacion(mascota.id, mascota.nombre)">
-          <ion-icon name="trash-outline" slot="start"></ion-icon>
-          Eliminar
-        </ion-button>
-        
-      </div>
+        <ion-card-content>
+          <div class="pet-info">
+            <div class="info-row">
+              <ion-icon name="paw-outline"></ion-icon>
+              <span>{{ mascota.especie }} • {{ mascota.edad }} años</span>
+            </div>
+          </div>
 
-    </ion-card-content>
-  </ion-card>
+          <ion-button
+            expand="block"
+            fill="solid"
+            class="btn-detail"
+            [routerLink]="['/mascotas', mascota.id]">
+            VER DETALLE
+          </ion-button>
 
-  <p class="sin-resultados" *ngIf="(mascotasFiltradas$ | async)?.length === 0">
-    No se encontraron mascotas con ese filtro.
-  </p>
+          <!-- Acciones de Administrador -->
+          <div *ngIf="estaLogueado" class="admin-actions">
+            <ion-button fill="clear" color="warning" [routerLink]="['/admin-mascotas']" [queryParams]="{ datos: mascota | json }">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="confirmarEliminacion(mascota.id, mascota.nombre)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
 
-  <ion-button expand="block" routerLink="/home" fill="outline">
-    Volver al inicio
-  </ion-button>
+    <ion-button expand="block" routerLink="/home" fill="clear" class="btn-footer">
+      VOLVER AL INICIO
+    </ion-button>
+  </div>
 </ion-content>

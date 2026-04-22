@@ -35,3 +35,52 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ==========================================================================
+   PERSONALIZACIÓN VISUAL Y ARREGLOS DE INTERFAZ
+   ========================================================================== */
+
+:root {
+  /* 🍦 MODO CLARO PERSONALIZADO (Tipo Crema) */
+  --ion-background-color: #fcf9f2 !important; /* Fondo crema suave */
+  --ion-text-color: #2c2c2c !important;       /* Letras gris muy oscuro (mejor que negro puro) */
+  
+  /* Ajuste para las tarjetas en modo claro */
+  --ion-item-background: #ffffff;
+}
+
+/* 🌑 MODO OSCURO PERSONALIZADO */
+@media (prefers-color-scheme: dark) {
+  body {
+    --ion-background-color: #121212 !important; /* Negro mate */
+    --ion-text-color: #e0e0e0 !important;       /* Blanco suave para no cansar la vista */
+    --ion-item-background: #1e1e1e;
+  }
+}
+
+/* 📱 ARREGLO PARA QUE LAS FLECHAS DEL CELULAR NO TAPEN LOS BOTONES */
+ion-content {
+  /* Añadimos un margen interno al final de todas las pantallas */
+  --padding-bottom: 80px !important; 
+}
+
+/* Estilo para las tarjetas (Cards) de las mascotas para que se vean modernas */
+ion-card {
+  border-radius: 20px !important; /* Bordes más circulares como en apps modernas */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px !important;
+}
+
+/* Si tienes un botón de "Volver al inicio" en la parte de abajo */
+.boton-inferior {
+    margin-bottom: env(safe-area-inset-bottom) !important;
+    padding-bottom: 20px !important;
+}
+
+/* Estilo para los textos de la mascota */
+ion-card-title {
+    font-weight: 800 !important;
+    font-size: 1.5rem !important;
+    letter-spacing: -0.5px;
+}

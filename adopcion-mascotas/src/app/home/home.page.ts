@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, NgZone, ChangeDetectorRef } from '@angular/core'; // 1. Añadimos ChangeDetectorRef
+import { Component, OnInit, inject, NgZone, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import {
@@ -7,8 +7,7 @@ import {
   IonTitle,
   IonContent,
   IonButton,
-  IonIcon,
-  IonButtons
+  IonIcon // Añadido para evitar errores en el header
 } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
@@ -26,7 +25,7 @@ import { FirebaseService } from '../services/firebase';
     IonTitle, 
     IonContent, 
     IonButton, 
-    IonIcon,
+    IonIcon, // Registramos IonButtons para el Toolbar
     RouterLink,
     CommonModule
   ],
@@ -35,21 +34,21 @@ export class HomePage implements OnInit {
   
   private firebaseSvc = inject(FirebaseService);
   private zone = inject(NgZone);
-  private cdr = inject(ChangeDetectorRef); // 2. Inyectamos el detector de cambios
+  private cdr = inject(ChangeDetectorRef);
   
   estaLogueado = false;
 
   constructor() {
+    // Registramos los iconos que usas en los botones de Admin
     addIcons({ addCircleOutline, mailOutline });
   }
 
   ngOnInit() {
     this.firebaseSvc.getUserState().subscribe(user => {
-      // Usamos la zona y el detector de cambios para que Android
-      // muestre el botón de Admin inmediatamente al cargar
+      // Sincronizamos con la zona de Angular para actualizar la interfaz en Android
       this.zone.run(() => {
         this.estaLogueado = !!user;
-        this.cdr.detectChanges(); // 3. Forzamos el refresco visual
+        this.cdr.detectChanges(); // Forzamos el refresco para mostrar la zona Admin
       });
     });
   }
@@ -57,7 +56,7 @@ export class HomePage implements OnInit {
   async salir() {
     try {
       await this.firebaseSvc.logout();
-      // Al usar detectChanges, los botones desaparecerán al instante al cerrar sesión
+      // Refrescamos la vista inmediatamente tras el logout
       this.cdr.detectChanges();
     } catch (error) {
       console.error('Error al cerrar sesión', error);

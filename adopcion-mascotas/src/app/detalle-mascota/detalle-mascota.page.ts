@@ -1,10 +1,11 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { NgIf, CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
-  IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonImg,
-  IonButtons, IonBackButton, IonSpinner // <--- Agregamos IonSpinner aquí
+  IonCard, IonImg,
+  IonButtons, IonBackButton, IonSpinner, 
+  IonBadge
 } from '@ionic/angular/standalone';
 
 // Importamos lo necesario de Firebase
@@ -16,10 +17,11 @@ import { Firestore, doc, getDoc } from '@angular/fire/firestore';
   styleUrls: ['./detalle-mascota.page.scss'],
   standalone: true,
   imports: [
-    NgIf, IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
-    IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonImg,
-    IonButtons, IonBackButton, IonSpinner, // <--- Y aquí también
-    RouterLink
+    NgIf, CommonModule, RouterLink,
+    IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
+    IonCard, IonImg,
+    IonButtons, IonBackButton, IonSpinner, 
+    IonBadge
   ],
 })
 export class DetalleMascotaPage implements OnInit {
@@ -28,6 +30,8 @@ export class DetalleMascotaPage implements OnInit {
   private firestore = inject(Firestore);
 
   mascota: any = null;
+
+  constructor() {}
 
   async ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');

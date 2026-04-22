@@ -1,5 +1,5 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
     <ion-title>Adopción de Mascotas</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -12,17 +12,16 @@
       simple de gestionar futuras solicitudes de adopción.
     </p>
 
-    <ion-button expand="block" routerLink="/mascotas">
+    <!-- TUS BOTONES ORIGINALES -->
+    <ion-button expand="block" routerLink="/mascotas" class="btn-azul">
       Ver mascotas
     </ion-button>
 
-    <!-- Botón dinámico: Iniciar sesión -->
-    <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login">
+    <ion-button *ngIf="!estaLogueado" expand="block" fill="outline" routerLink="/login" class="btn-outline">
       Iniciar sesión
     </ion-button>
 
-    <!-- Botón dinámico: Cerrar sesión -->
-    <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()">
+    <ion-button *ngIf="estaLogueado" expand="block" fill="outline" color="danger" (click)="salir()" class="btn-danger-outline">
       Cerrar sesión
     </ion-button>
   </div>
@@ -45,7 +44,6 @@
     </div>
   </div>
 
-  <!-- ZONA DE ADMINISTRADOR: Ahora con gestión de solicitudes -->
   <div *ngIf="estaLogueado" class="admin-section">
     <p class="admin-label">Zona de Gestión Administrativa</p>
     
@@ -60,4 +58,3 @@
     </ion-button>
   </div>
 </ion-content>
-

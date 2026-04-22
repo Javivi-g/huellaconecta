@@ -1,42 +1,125 @@
+/* --- PALETA DE COLORES --- */
+$azul-profesional: #1a4d8c;
+$crema-suave: #f9f7f2;
+$negro-titulos: #000000;
+$gris-textos: #444444;
+
+ion-toolbar {
+  --background: #{$azul-profesional};
+  --color: #ffffff;
+  --border-width: 0;
+  
+  ion-back-button {
+    --color: #ffffff;
+  }
+}
+
+ion-content {
+  --background: #{$crema-suave} !important;
+}
+
 .detail-card {
-  /* Fondo dinámico: se adapta a blanco o gris muy oscuro según el sistema */
-  --background: var(--ion-card-background, #1e1e1e);
-  border-radius: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: none;
   overflow: hidden;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 
-  ion-img {
-    height: 300px;
-    object-fit: cover;
+  .image-wrapper {
+    width: 100%;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+
+    ion-img {
+      width: 100%;
+      height: auto;
+      max-height: 450px; // Evita que fotos muy largas ocupen toda la pantalla
+      object-fit: cover; // Llena el espacio de forma profesional
+    }
   }
 
-  ion-card-title {
-    /* Título con brillo máximo para destacar el nombre de la mascota */
-    color: var(--ion-text-color) !important;
-    font-size: 2rem;
+  .info-wrapper {
+    padding: 16px;
+  }
+
+  .pet-name {
+    color: #{$negro-titulos} !important;
+    font-size: 2.2rem;
     font-weight: 800;
-    margin-top: 10px;
+    margin: 0 0 8px 0;
+    text-transform: capitalize;
   }
 
-  p {
-    /* AJUSTE: Usamos step-100 para que sea un gris casi blanco (máxima lectura) */
-    color: var(--ion-color-step-100, #ffffff) !important;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 12px;
-    /* Eliminamos opacidad para evitar el tono plomo */
-    opacity: 1; 
+  .tags-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    ion-badge {
+      font-weight: 600;
+      border-radius: 4px;
+      padding: 5px 10px;
+      &.badge-status { --background: #e8f4fd; color: #1a4d8c; }
+      &.badge-size { --background: #f0f0f0; color: #444444; }
+    }
   }
 
-  strong {
-    /* Color de acento para etiquetas como 'Especie:' o 'Edad:' */
-    color: var(--ion-color-primary, #3880ff);
+  .description-section {
+    p {
+      color: #{$gris-textos} !important;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      
+      strong {
+        color: #{$negro-titulos} !important;
+        font-weight: 700;
+        margin-right: 4px;
+      }
+    }
+  }
+}
+
+.botones-container {
+  padding: 0 16px;
+  margin-bottom: 60px;
+
+  .main-button {
+    --background: #{$azul-profesional};
+    --border-radius: 8px;
+    height: 52px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .secondary-button {
+    --color: #{$azul-profesional};
     font-weight: 700;
   }
 }
 
-/* Ajuste adicional para el spinner de carga */
-ion-spinner {
-  --color: var(--ion-color-primary);
+/* --- MODO OSCURO --- */
+@media (prefers-color-scheme: dark) {
+  ion-content { --background: #000000 !important; }
+  
+  .detail-card {
+    background: #1a1a1a;
+    .pet-name, .description-section p, .description-section p strong {
+      color: #ffffff !important;
+    }
+    .badge-status { --background: #1a4d8c; color: #ffffff; }
+    .badge-size { --background: #333333; color: #ffffff; }
+  }
+  .secondary-button { --color: #ffffff; }
 }
+
+.loader-container {
+  text-align: center;
+  margin-top: 80px;
+  p { color: #888; }
+}
+
+.fade-in { animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

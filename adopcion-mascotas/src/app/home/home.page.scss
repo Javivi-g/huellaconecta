@@ -1,82 +1,120 @@
-.home-content {
-  /* Fondo automático del sistema */
-  --background: var(--ion-background-color);
+/* --- PALETA DE COLORES --- */
+$azul-profesional: #1a4d8c;
+$crema-suave: #f9f7f2;
+$negro-titulos: #000000;
+$gris-textos: #444444;
+
+ion-toolbar {
+  /* Azul profesional para el header */
+  --background: #{$azul-profesional};
+  --color: #ffffff;
+  --border-width: 0;
+}
+
+ion-content {
+  /* Fondo crema suave */
+  --background: #{$crema-suave} !important;
 }
 
 .hero-text {
   text-align: center;
-  margin-top: 30px;
-  margin-bottom: 24px;
+  padding: 20px 0;
 
   h1 {
-    font-size: 32px;
+    color: #{$negro-titulos} !important;
+    font-size: 2.2rem;
     font-weight: 800;
-    /* Color de texto principal (Blanco puro) */
-    color: var(--ion-text-color) !important;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
   }
 
   p {
-    /* AJUSTE: Usamos step-50 (casi blanco) para que la descripción se lea bien */
-    color: var(--ion-color-step-50, #ffffff) !important;
-    font-size: 16px;
+    color: #{$gris-textos} !important;
+    font-size: 1.1rem;
     line-height: 1.5;
-    margin-bottom: 20px;
-    opacity: 1; 
+    margin-bottom: 25px;
   }
 }
 
-.info-section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* --- BOTONES --- */
+.btn-azul {
+  --background: #{$azul-profesional} !important;
+  --color: #ffffff !important;
+  --border-radius: 8px;
+  height: 50px;
+  font-weight: 700;
+  margin-top: 15px;
 }
 
+.btn-outline {
+  --color: #{$azul-profesional} !important;
+  --border-color: #{$azul-profesional} !important;
+  --border-radius: 8px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.btn-danger-outline {
+  --border-radius: 8px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* --- TARJETAS DE INFORMACIÓN --- */
 .info-card {
-  background: var(--ion-card-background);
-  border-radius: 18px;
+  background: #ffffff;
   padding: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 
   h2 {
-    font-size: 22px;
+    color: #{$negro-titulos} !important;
+    font-size: 1.3rem;
     font-weight: 700;
-    color: var(--ion-text-color) !important;
     margin-bottom: 10px;
   }
 
   p {
-    /* AJUSTE: Texto de las tarjetas informativas con brillo alto */
-    color: var(--ion-color-step-100, #ffffff) !important;
-    line-height: 1.5;
-    opacity: 1;
+    color: #{$gris-textos} !important;
+    font-size: 1rem;
+    line-height: 1.4;
   }
 }
 
+/* --- SECCIÓN ADMIN --- */
 .admin-section {
-  margin-top: 50px;
-  margin-bottom: 20px;
-  padding: 20px;
-  /* Borde inteligente: se vuelve gris oscuro en modo noche y gris claro en modo luz */
-  border-top: 1px solid var(--ion-color-step-200, #ccc);
-  /* Un fondo muy suave para separar visualmente la zona de admin */
-  background: var(--ion-color-step-50, rgba(0,0,0,0.02));
-  border-radius: 15px;
+  margin-top: 40px;
+  padding-bottom: 60px; // Espacio para flechas de Android
 
   .admin-label {
     text-align: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 1px;
+    color: #888888;
+    font-size: 0.8rem;
+    font-weight: 800;
     text-transform: uppercase;
+    letter-spacing: 1px;
     margin-bottom: 15px;
-    /* Color adaptativo para que siempre se lea */
-    color: var(--ion-color-step-400, #666);
-  }
-
-  /* Espaciado entre los botones de admin */
-  ion-button {
-    margin-top: 10px;
   }
 }
 
+/* --- MODO OSCURO AUTOMÁTICO --- */
+@media (prefers-color-scheme: dark) {
+  ion-content { --background: #000000 !important; }
+  
+  .hero-text h1, .info-card h2 {
+    color: #ffffff !important; // Blanco marcado
+  }
+  
+  .hero-text p, .info-card p {
+    color: #e0e0e0 !important; // Blanco suave
+  }
+
+  .info-card {
+    background: #1a1a1a;
+  }
+
+  .btn-outline {
+    --color: #ffffff !important;
+    --border-color: #ffffff !important;
+  }
+}

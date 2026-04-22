@@ -3,7 +3,7 @@ import { NgFor, NgIf, AsyncPipe, JsonPipe } from '@angular/common'; // Solo una 
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
-  IonCard, IonCardContent, IonCardHeader, IonCardTitle,
+  IonCard, IonCardContent,
   IonSearchbar, IonSegment, IonSegmentButton, IonLabel,
   IonIcon, AlertController 
 } from '@ionic/angular/standalone';
@@ -22,7 +22,7 @@ import { trashOutline, createOutline } from 'ionicons/icons';
   imports: [
     NgFor, NgIf, AsyncPipe, JsonPipe,
     FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, 
-    IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle,
+    IonButton, IonCard, IonCardContent,
     IonSearchbar, IonSegment, IonSegmentButton, IonLabel, IonIcon, RouterLink
   ],
 })

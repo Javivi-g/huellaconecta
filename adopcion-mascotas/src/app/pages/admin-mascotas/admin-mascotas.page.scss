@@ -1,0 +1,115 @@
+/* --- PALETA DE COLORES --- */
+$azul-profesional: #1a4d8c;
+$crema-suave: #f9f7f2;
+$negro-titulos: #000000;
+$gris-textos: #444444;
+
+ion-toolbar {
+  --background: #{$azul-profesional};
+  --color: #ffffff;
+  --border-width: 0;
+}
+
+ion-content {
+  --background: #{$crema-suave} !important;
+}
+
+/* --- SECCIÓN DE IMAGEN --- */
+.camera-section {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+
+  .image-preview img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .placeholder-preview {
+    background: #f2f2f2;
+    border-radius: 12px;
+    padding: 30px;
+    ion-icon { font-size: 64px; color: #cccccc; }
+    p { color: #888888; font-weight: 600; }
+  }
+
+  .btn-foto {
+    --background: #eef2f6 !important;
+    --color: #{$azul-profesional} !important;
+    --border-radius: 10px;
+    font-weight: 700;
+  }
+}
+
+/* --- FORMULARIO --- */
+.custom-item {
+  --background: #ffffff;
+  --border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  border: 1px solid #e0e0e0; // Borde sutil para que se vea en el crema
+
+  ion-label {
+    color: #{$negro-titulos} !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem;
+    margin-bottom: 8px !important;
+    opacity: 1 !important;
+  }
+
+  ion-input, ion-textarea, ion-select {
+    --color: #{$gris-textos} !important;
+    color: #{$gris-textos} !important;
+    font-weight: 500;
+    
+    /* Arreglo para el texto de ejemplo (Placeholder) */
+    --placeholder-color: #999999 !important;
+    --placeholder-opacity: 1;
+  }
+}
+
+/* --- BOTÓN GUARDAR (AZUL FUERTE) --- */
+.btn-guardar {
+  --background: #{$azul-profesional} !important;
+  --color: #ffffff !important;
+  --border-radius: 10px;
+  height: 52px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 60px;
+  opacity: 1 !important; // Asegura que no se vea pálido
+}
+
+/* --- MODO OSCURO (PROFESIONAL) --- */
+@media (prefers-color-scheme: dark) {
+  ion-content { --background: #121212 !important; }
+  
+  .camera-section {
+    background: #1e1e1e;
+    .placeholder-preview { background: #2a2a2a; }
+    .btn-foto { --background: #2a2a2a !important; --color: #ffffff !important; }
+  }
+
+  .custom-item {
+    --background: #1e1e1e !important; // Fondo oscuro para los campos
+    border: 1px solid #333333;
+    
+    ion-label { color: #ffffff !important; }
+    
+    ion-input, ion-textarea, ion-select {
+      --color: #ffffff !important;
+      color: #ffffff !important;
+      --placeholder-color: #777777 !important;
+    }
+  }
+
+  .btn-guardar {
+    --background: #{$azul-profesional} !important;
+    --color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+}

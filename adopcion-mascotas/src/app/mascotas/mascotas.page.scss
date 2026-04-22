@@ -1,62 +1,125 @@
-h1 {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  /* Se adapta a negro en luz y blanco en oscuro */
-  color: var(--ion-text-color);
+/* --- PALETA DE COLORES --- */
+$azul-profesional: #1a4d8c;
+$crema-suave: #f9f7f2;
+$negro-titulos: #000000;
+$gris-textos: #444444;
+
+ion-toolbar { 
+  --background: #{$azul-profesional}; 
+  --color: #ffffff; 
 }
 
-.intro {
-  /* Un color intermedio que se ve bien en ambos fondos */
-  color: var(--ion-color-step-600, #666);
-  margin-bottom: 18px;
+ion-content { 
+  --background: #{$crema-suave} !important; 
 }
 
-ion-searchbar {
-  margin-bottom: 16px;
+/* --- CONTENEDOR PRINCIPAL CENTRADO --- */
+.main-container { 
+  padding: 20px 16px 80px 16px;
+  max-width: 1200px;  /* 👈 Evita que el contenido se estire demasiado en PC */
+  margin: 0 auto;     /* 👈 Centra todo el bloque en la pantalla */
 }
 
-ion-segment {
-  margin-bottom: 18px;
+.header-section {
+  margin-bottom: 20px;
+  h1 { font-weight: 800; color: #{$negro-titulos} !important; font-size: 1.8rem; margin: 0; }
+  .count-label { color: #{$gris-textos}; font-size: 0.9rem; margin-top: 5px; }
 }
 
-/* --- ESTILOS DE LA TARJETA ADAPTATIVA --- */
-.pet-image {
-  width: 100%;
-  height: 250px; /* Altura fija para que todas las tarjetas sean iguales */
-  object-fit: cover; /* Recorta la imagen para que llene el espacio sin estirarse */
-  object-position: center; /* Asegura que el centro de la foto (la mascota) sea lo que se vea */
-  display: block;
+.search-box {
+  margin-bottom: 15px;
+  ion-searchbar { 
+    --background: #ffffff; 
+    --border-radius: 10px; 
+    --box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+  }
+}
+
+.custom-filter {
+  background: transparent;
+  margin-bottom: 20px;
+  ion-segment-button { 
+    --indicator-color: #{$azul-profesional}; 
+    --color-checked: #{$azul-profesional}; 
+    font-weight: 700; 
+  }
+}
+
+/* 🛠️ CONFIGURACIÓN DEL GRID RESPONSIVO */
+.pet-grid {
+  display: grid;
+  gap: 25px; /* Aumentamos un poco el espacio entre tarjetas */
+  /* Por defecto: 1 columna (Celular) */
+  grid-template-columns: repeat(1, 1fr);
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 768px) {
+  .pet-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+/* PC: 3 columnas (como en tu foto de referencia) */
+@media (min-width: 1024px) {
+  .pet-grid { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
 }
 
 .pet-card {
-  --background: var(--ion-card-background);
-  border-radius: 16px;
-  overflow: hidden; /* Esto asegura que las esquinas de la foto se redondeen con la tarjeta */
-  margin-bottom: 20px;
+  background: #ffffff;
+  border-radius: 15px;
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  height: 100%; /* Para que todas las tarjetas del grid midan lo mismo */
+
+  .image-container {
+    position: relative;
+    height: 220px; /* Altura fija para que no se deforme la cuadrícula */
+    .pet-image { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; /* 👈 Asegura que la foto siempre se vea bien */
+    }
+    .name-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0; padding: 15px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      h3 { color: #ffffff !important; margin: 0; font-weight: 800; font-size: 1.4rem; }
+    }
+  }
+
+  ion-card-content {
+    padding: 15px;
+    .pet-info .info-row {
+      display: flex; align-items: center; gap: 8px;
+      color: #{$gris-textos}; font-size: 0.95rem; margin-bottom: 12px;
+      ion-icon { color: #{$azul-profesional}; }
+    }
+  }
 }
 
-ion-card-title {
-  font-size: 24px;
-  font-weight: 700;
-  /* Color de texto adaptativo */
-  color: var(--ion-text-color) !important;
+.btn-detail { 
+  --background: #{$azul-profesional}; 
+  --color: #ffffff; 
+  --border-radius: 8px; 
+  font-weight: 700; 
+  height: 45px; 
 }
 
-ion-card-content p {
-  margin-bottom: 10px;
-  /* Color de párrafo adaptativo */
-  color: var(--ion-text-color) !important;
-  opacity: 0.9;
-}
-
-/* Resaltamos las etiquetas (Especie, Edad) con el color primario de tu app */
-ion-card-content strong {
-  color: var(--ion-color-primary);
-}
-
-.sin-resultados {
-  text-align: center;
-  color: var(--ion-color-step-500);
-  margin: 20px 0;
+/* --- MODO OSCURO --- */
+@media (prefers-color-scheme: dark) {
+  ion-content { --background: #121212 !important; }
+  .header-section h1 { color: #ffffff !important; }
+  .pet-card { 
+    background: #1a1a1a; 
+    .info-row { color: #e0e0e0; } 
+    border: 1px solid #333;
+  }
+  .search-box ion-searchbar {
+    --background: #252525;
+    --color: white;
+  }
 }

@@ -1,81 +1,91 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <!-- Agregamos los botones para que el terminal no dé Warning -->
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/mascotas"></ion-back-button>
+      <ion-back-button defaultHref="/mascotas" text=""></ion-back-button>
     </ion-buttons>
-    <ion-title>Solicitud de adopción</ion-title>
+    <ion-title>Solicitud de Adopción</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <h1>Postula para adoptar</h1>
-  <p>Completa este formulario para iniciar el proceso de adopción.</p>
+<ion-content [fullscreen]="true">
+  <div class="main-wrapper">
+    <div class="header-section">
+      <h1>Postula para adoptar</h1>
+      <p>Completa este formulario para iniciar el proceso de adopción.</p>
+    </div>
 
-  <form #form="ngForm" (ngSubmit)="enviarSolicitud(form)">
-    <ion-item>
-      <ion-label position="stacked">Nombre completo</ion-label>
-      <ion-input
-        name="nombre"
-        [(ngModel)]="nombre"
-        #nombreInput="ngModel"
-        required>
-      </ion-input>
-    </ion-item>
-    <!-- Los errores ahora se verán bien en rojo -->
-    <p class="error-text" *ngIf="form.submitted && nombreInput.invalid">
-      El nombre es obligatorio.
-    </p>
+    <form #form="ngForm" (ngSubmit)="enviarSolicitud(form)" class="form-container">
+      
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Nombre completo</ion-label>
+        <ion-input
+          name="nombre"
+          [(ngModel)]="nombre"
+          #nombreInput="ngModel"
+          required
+          placeholder="Tu nombre aquí">
+        </ion-input>
+      </ion-item>
+      <p class="error-text" *ngIf="form.submitted && nombreInput.invalid">
+        El nombre es obligatorio.
+      </p>
 
-    <ion-item>
-      <ion-label position="stacked">Correo electrónico</ion-label>
-      <ion-input
-        name="correo"
-        type="email"
-        [(ngModel)]="correo"
-        #correoInput="ngModel"
-        required
-        email>
-      </ion-input>
-    </ion-item>
-    <p class="error-text" *ngIf="form.submitted && correoInput.invalid">
-      Ingresa un correo válido.
-    </p>
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Correo electrónico</ion-label>
+        <ion-input
+          name="correo"
+          type="email"
+          [(ngModel)]="correo"
+          #correoInput="ngModel"
+          required
+          email
+          placeholder="ejemplo@correo.com">
+        </ion-input>
+      </ion-item>
+      <p class="error-text" *ngIf="form.submitted && correoInput.invalid">
+        Ingresa un correo válido.
+      </p>
 
-    <ion-item>
-      <ion-label position="stacked">Teléfono</ion-label>
-      <ion-input
-        name="telefono"
-        type="tel"
-        [(ngModel)]="telefono"
-        #telefonoInput="ngModel"
-        required
-        minlength="9">
-      </ion-input>
-    </ion-item>
-    <p class="error-text" *ngIf="form.submitted && (telefonoInput.invalid || telefono.length < 9)">
-      El teléfono debe tener al menos 9 dígitos.
-    </p>
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Teléfono</ion-label>
+        <ion-input
+          name="telefono"
+          type="tel"
+          [(ngModel)]="telefono"
+          #telefonoInput="ngModel"
+          required
+          minlength="9"
+          placeholder="912345678">
+        </ion-input>
+      </ion-item>
+      <p class="error-text" *ngIf="form.submitted && (telefonoInput.invalid || telefono.length < 9)">
+        El teléfono debe tener al menos 9 dígitos.
+      </p>
 
-    <ion-item>
-      <ion-label position="stacked">¿Por qué quieres adoptar?</ion-label>
-      <ion-textarea
-        name="motivo"
-        [(ngModel)]="motivo"
-        #motivoInput="ngModel"
-        required>
-      </ion-textarea>
-    </ion-item>
-    <p class="error-text" *ngIf="form.submitted && motivoInput.invalid">
-      Este campo es obligatorio.
-    </p>
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">¿Por qué quieres adoptar?</ion-label>
+        <ion-textarea
+          name="motivo"
+          [(ngModel)]="motivo"
+          #motivoInput="ngModel"
+          required
+          rows="4"
+          placeholder="Cuéntanos sobre el hogar que ofreces...">
+        </ion-textarea>
+      </ion-item>
+      <p class="error-text" *ngIf="form.submitted && motivoInput.invalid">
+        Este campo es obligatorio.
+      </p>
 
-    <ion-button expand="block" color="primary" type="submit" class="ion-margin-top">
-      Enviar solicitud
-    </ion-button>
+      <div class="actions-wrapper">
+        <ion-button expand="block" type="submit" class="btn-enviar">
+          ENVIAR SOLICITUD
+        </ion-button>
 
-    <ion-button expand="block" fill="outline" routerLink="/mascotas">
-      Cancelar
-    </ion-button>
-  </form>
+        <ion-button expand="block" fill="clear" routerLink="/mascotas" class="btn-cancelar">
+          CANCELAR
+        </ion-button>
+      </div>
+    </form>
+  </div>
 </ion-content>

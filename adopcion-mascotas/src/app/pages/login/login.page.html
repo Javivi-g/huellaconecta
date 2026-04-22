@@ -1,41 +1,43 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
     </ion-buttons>
-    <ion-title>Iniciar Sesión</ion-title>
+    <ion-title>Acceso Administrativo</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div style="margin-top: 20%; text-align: center;">
-    <h1>Bienvenido</h1>
-    <p>Ingresa para gestionar las mascotas.</p>
+<ion-content [fullscreen]="true">
+  <div class="login-wrapper">
+    <div class="welcome-section">
+      <h1>Bienvenido</h1>
+      <p>Ingresa tus credenciales para gestionar el sistema de adopciones.</p>
+    </div>
 
-    <!-- Añadimos 'name' para que NgModel funcione mejor en Android -->
-    <ion-item lines="full" class="ion-margin-top">
-      <ion-label position="stacked">Correo</ion-label>
-      <ion-input 
-        name="email"
-        type="email" 
-        [(ngModel)]="email" 
-        placeholder="admin@correo.com">
-      </ion-input>
-    </ion-item>
+    <div class="form-container">
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Correo Electrónico</ion-label>
+        <ion-input 
+          name="email"
+          type="email" 
+          [(ngModel)]="email" 
+          placeholder="admin@correo.com">
+        </ion-input>
+      </ion-item>
 
-    <ion-item lines="full" class="ion-margin-top">
-      <ion-label position="stacked">Contraseña</ion-label>
-      <ion-input 
-        name="password"
-        type="password" 
-        [(ngModel)]="password" 
-        placeholder="******">
-      </ion-input>
-    </ion-item>
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input 
+          name="password"
+          type="password" 
+          [(ngModel)]="password" 
+          placeholder="••••••">
+        </ion-input>
+      </ion-item>
 
-    <!-- Botón de acceso directo -->
-    <ion-button expand="block" (click)="entrar()" class="ion-margin-top">
-      ACCEDER
-    </ion-button>
+      <ion-button expand="block" (click)="entrar()" class="btn-acceder">
+        ACCEDER AL PANEL
+      </ion-button>
+    </div>
   </div>
 </ion-content>

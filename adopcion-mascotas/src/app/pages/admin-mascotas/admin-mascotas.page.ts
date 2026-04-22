@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, NgZone } from '@angular/core'; // 1. Agregamos NgZone
+import { Component, OnInit, inject, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { 
@@ -10,7 +10,6 @@ import { ToastController, NavController } from '@ionic/angular';
 import { FirebaseService } from '../../services/firebase';
 import { ActivatedRoute } from '@angular/router';
 
-// --- IMPORTS PARA LA CÁMARA ---
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { addIcons } from 'ionicons';
 import { cameraOutline, imageOutline } from 'ionicons/icons';
@@ -34,7 +33,7 @@ export class AdminMascotasPage implements OnInit {
   private toastCtrl = inject(ToastController);
   private navCtrl = inject(NavController);
   private route = inject(ActivatedRoute);
-  private zone = inject(NgZone); // 2. Inyectamos la zona para la navegación
+  private zone = inject(NgZone);
 
   idMascota: string | null = null;
 
@@ -55,8 +54,7 @@ export class AdminMascotasPage implements OnInit {
     if (data) {
       const mascotaParaEditar = JSON.parse(data);
       this.idMascota = mascotaParaEditar.id;
-      // Clonamos el objeto para no tener problemas de referencia
-      this.nuevaMascota = { ...mascotaParaEditar };
+      this.nuevaMascota = mascotaParaEditar;
     }
   }
 
@@ -66,12 +64,8 @@ export class AdminMascotasPage implements OnInit {
         quality: 50,
         allowEditing: false,
         resultType: CameraResultType.DataUrl,
-        source: CameraSource.Prompt,
-        promptLabelHeader: 'Imagen de la Mascota',
-        promptLabelPhoto: 'Elegir de la galería',
-        promptLabelPicture: 'Tomar foto'
+        source: CameraSource.Prompt
       });
-
       if (image.dataUrl) {
         this.nuevaMascota.imagen = image.dataUrl;
       }
@@ -82,35 +76,30 @@ export class AdminMascotasPage implements OnInit {
 
   async guardar() {
     if (!this.nuevaMascota.nombre || !this.nuevaMascota.especie) {
-      this.mostrarToast('El nombre y la especie son obligatorios', 'warning');
+      this.mostrarToast('Nombre y especie obligatorios', 'warning');
       return;
     }
 
-    // --- PUNTO CLAVE ---
-    // Creamos una copia de los datos y eliminamos el ID si existe, 
-    // porque Firebase no permite guardar el ID dentro del documento.
-    const datosASubir = { ...this.nuevaMascota };
-    delete (datosASubir as any).id; 
-
     try {
+      // 1. Intentamos la subida
       if (this.idMascota) {
-        // MODO EDITAR
-        await this.firebaseSvc.actualizarMascota(this.idMascota, datosASubir);
-        await this.mostrarToast('Mascota actualizada con éxito', 'success');
+        await this.firebaseSvc.actualizarMascota(this.idMascota, this.nuevaMascota);
       } else {
-        // MODO CREAR
-        await this.firebaseSvc.crearMascota(datosASubir);
-        await this.mostrarToast('Mascota creada con éxito', 'success');
+        await this.firebaseSvc.crearMascota(this.nuevaMascota);
       }
 
-      // Navegamos hacia atrás dentro de la zona de Angular para que sea instantáneo
-      this.zone.run(() => {
-        this.navCtrl.back();
+      // 2. Si la subida fue exitosa, ejecutamos el aviso y la salida
+      // Usamos zone.run para "despertar" a la aplicación
+      this.zone.run(async () => {
+        await this.mostrarToast('¡Guardado con éxito!', 'success');
+        this.navCtrl.back(); 
       });
 
     } catch (error) {
       console.error(error);
-      this.mostrarToast('Error al guardar datos', 'danger');
+      this.zone.run(() => {
+        this.mostrarToast('Error al guardar en la nube', 'danger');
+      });
     }
   }
 

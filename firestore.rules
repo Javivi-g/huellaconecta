@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Reglas de referencia para esta app. Se publican desde la consola de Firebase
+// o con: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Cualquiera puede ver las mascotas; solo un administrador las modifica.
+    match /mascotas/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Las solicitudes tienen datos personales: solo el administrador las lee.
+    match /solicitudes/{id} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if esAdmin();
+    }
+
+    // Cada usuario lee su propio rol. Los roles se asignan desde la consola.
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

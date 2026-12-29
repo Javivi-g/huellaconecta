@@ -1,0 +1,91 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>HuellaConecta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    
+    <div class="header-section">
+      <h1>Mascotas disponibles</h1>
+      <p class="count-label" *ngIf="(mascotasFiltradas$ | async) as lista">
+        {{ lista.length }} amigos esperando por ti
+      </p>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="search-box">
+      <ion-searchbar
+        (ionInput)="onSearchChange($event)"
+        placeholder="¿A quién buscas?"
+        mode="ios">
+      </ion-searchbar>
+    </div>
+
+    <!-- Filtros -->
+    <ion-segment (ionChange)="onFilterChange($event)" value="todas" mode="md" class="custom-filter">
+      <ion-segment-button value="todas">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Perro">
+        <ion-label>Perros</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Gato">
+        <ion-label>Gatos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Contenedor tipo Grid -->
+    <div class="pet-grid">
+      <ion-card *ngFor="let mascota of (mascotasFiltradas$ | async)" class="pet-card">
+        
+        <div class="image-container" [routerLink]="['/mascotas', mascota.id]">
+          <img [src]="mascota.imagen || 'assets/mascotas/placeholder.svg'" [alt]="mascota.nombre" class="pet-image">
+          <div class="name-overlay">
+            <h3>{{ mascota.nombre }}</h3>
+          </div>
+        </div>
+
+        <ion-card-content>
+          <div class="pet-info">
+            <div class="info-row">
+              <ion-icon name="paw-outline"></ion-icon>
+              <span>{{ mascota.especie }} • {{ mascota.edad }} años</span>
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            fill="solid"
+            class="btn-detail"
+            [routerLink]="['/mascotas', mascota.id]">
+            VER DETALLE
+          </ion-button>
+
+          <div *ngIf="estaLogueado && esAdmin" class="admin-actions">
+            <ion-button 
+              fill="clear" 
+              color="warning" 
+              aria-label="Editar"
+              [routerLink]="['/admin-mascotas']" 
+              [queryParams]="{ id: mascota.id }">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button 
+              fill="clear" 
+              color="danger" 
+              aria-label="Eliminar"
+              (click)="confirmarEliminacion(mascota.id!, mascota.nombre)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <ion-button expand="block" routerLink="/home" fill="clear" class="btn-footer">
+      VOLVER AL INICIO
+    </ion-button>
+  </div>
+</ion-content>

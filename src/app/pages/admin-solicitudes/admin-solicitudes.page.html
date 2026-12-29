@@ -1,0 +1,43 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Solicitudes Recibidas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Contenedor principal para centrar el contenido en PC -->
+  <div class="main-container">
+    <h2 class="section-title">Interesados en adoptar</h2>
+
+    <ion-card *ngFor="let sol of (solicitudes$ | async)" class="solicitud-card">
+      <ion-card-header>
+        <div class="header-flex">
+          <ion-badge mode="ios" class="badge-mascota">Mascota: {{ sol.mascotaInteresada }}</ion-badge>
+        </div>
+        <ion-card-title>{{ sol.nombreSolicitante }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="info-group">
+          <p><strong>Correo:</strong> {{ sol.correo }}</p>
+          <p><strong>Teléfono:</strong> {{ sol.telefono }}</p>
+          <p><strong>Motivo:</strong> {{ sol.motivo }}</p>
+        </div>
+        
+        <div class="footer-card">
+          <span class="fecha-label">Fecha: {{ sol.fecha | date:'short' }}</span>
+          <ion-badge class="badge-estado">{{ sol.estado }}</ion-badge>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Estado vacío -->
+    <div *ngIf="(solicitudes$ | async)?.length === 0" class="empty-state">
+      <ion-icon name="mail-unread-outline"></ion-icon>
+      <p>No hay solicitudes pendientes por ahora.</p>
+    </div>
+  </div>
+</ion-content>

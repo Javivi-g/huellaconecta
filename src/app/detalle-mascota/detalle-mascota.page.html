@@ -1,0 +1,63 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mascotas" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ mascota ? 'Detalle de ' + mascota.nombre : 'Detalle' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+    
+    <div *ngIf="mascota" class="fade-in">
+      
+      <ion-card class="detail-card">
+        <div class="image-wrapper">
+          <ion-img [alt]="mascota.nombre" [src]="mascota.imagen || 'assets/mascotas/placeholder.svg'"></ion-img>
+        </div>
+
+        <div class="info-wrapper">
+          <h1 class="pet-name">{{ mascota.nombre }}</h1>
+
+          <div class="description-section">
+            <p><strong>Especie:</strong> {{ mascota.especie }}</p>
+            <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
+            <p><strong>Descripción:</strong> {{ mascota.descripcion }}</p>
+          </div>
+        </div>
+      </ion-card>
+
+      <div class="botones-container">
+        <ion-button 
+          expand="block" 
+          class="main-button"
+          [routerLink]="['/solicitud']"
+          [queryParams]="{ mascota: mascota.nombre }">
+          SOLICITAR ADOPCIÓN
+        </ion-button>
+
+        <ion-button 
+          expand="block" 
+          fill="clear" 
+          class="secondary-button"
+          routerLink="/mascotas">
+          VOLVER A MASCOTAS
+        </ion-button>
+      </div>
+
+    </div>
+
+    <!-- Pantalla de carga -->
+    <div *ngIf="cargando" class="loader-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando datos de la mascota...</p>
+    </div>
+
+    <div *ngIf="!cargando && !mascota" class="loader-container">
+      <p>No encontramos esta mascota. Puede que ya haya sido adoptada.</p>
+      <ion-button fill="clear" routerLink="/mascotas">VOLVER A MASCOTAS</ion-button>
+    </div>
+
+  </div>
+</ion-content>

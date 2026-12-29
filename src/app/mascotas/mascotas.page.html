@@ -10,7 +10,7 @@
     <div class="header-section">
       <h1>Mascotas disponibles</h1>
       <p class="count-label" *ngIf="(mascotasFiltradas$ | async) as lista">
-        {{ lista.length }} amigos esperando por ti
+        {{ lista.length }} {{ lista.length === 1 ? 'amigo' : 'amigos' }} esperando por ti
       </p>
     </div>
 
@@ -51,7 +51,7 @@
           <div class="pet-info">
             <div class="info-row">
               <ion-icon name="paw-outline"></ion-icon>
-              <span>{{ mascota.especie }} • {{ mascota.edad }} años</span>
+              <span>{{ mascota.especie }} • {{ mascota.edad }} {{ mascota.edad == 1 ? 'año' : 'años' }}</span>
             </div>
           </div>
 

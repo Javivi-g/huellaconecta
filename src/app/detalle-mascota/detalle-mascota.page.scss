@@ -83,6 +83,7 @@ ion-content {
   margin-bottom: 60px;
   .main-button {
     --background: #{$azul-profesional};
+    --color: #ffffff;
     --border-radius: 8px;
     height: 52px;
     font-weight: 700;
@@ -104,7 +105,7 @@ ion-content {
     .badge-status { --background: #1a4d8c; color: #ffffff; }
     .badge-size { --background: #333333; color: #ffffff; }
   }
-  .secondary-button { --color: #ffffff; }
+  .botones-container .secondary-button { --color: #ffffff; }
 }
 
 .loader-container {

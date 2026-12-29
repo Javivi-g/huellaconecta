@@ -8,7 +8,7 @@ App móvil para adopción de mascotas. Las personas buscan perros y gatos dispon
 |---|---|---|---|
 | ![Pantalla de inicio](docs/img/inicio.png) | ![Listado con buscador y filtros](docs/img/mascotas.png) | ![Detalle de una mascota](docs/img/detalle.png) | ![Solicitudes recibidas](docs/img/solicitudes.png) |
 
-> Proyecto académico, UTEM (abril de 2026). Las capturas usan datos e ilustraciones de ejemplo.
+> Proyecto académico del ramo Computación Web y Móvil, UTEM (abril de 2026). Las capturas usan datos e ilustraciones de ejemplo.
 
 ## Qué permite hacer
 

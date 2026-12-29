@@ -125,6 +125,7 @@ ion-content {
 
 /* --- MODO OSCURO (MANTENIENDO TUS COLORES) --- */
 @media (prefers-color-scheme: dark) {
+  .hero-text .app-tagline { color: #8ab8f5; }
   ion-content { 
     --background: #121212 !important; 
   }

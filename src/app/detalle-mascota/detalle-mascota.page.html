@@ -22,7 +22,7 @@
 
           <div class="description-section">
             <p><strong>Especie:</strong> {{ mascota.especie }}</p>
-            <p><strong>Edad:</strong> {{ mascota.edad }} año(s)</p>
+            <p><strong>Edad:</strong> {{ mascota.edad }} {{ mascota.edad == 1 ? 'año' : 'años' }}</p>
             <p><strong>Descripción:</strong> {{ mascota.descripcion }}</p>
           </div>
         </div>

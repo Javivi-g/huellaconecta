@@ -109,11 +109,21 @@ ion-content {
 /* --- MODO OSCURO --- */
 @media (prefers-color-scheme: dark) {
   ion-content { --background: #121212 !important; }
-  .header-section h1 { color: #ffffff !important; }
+  .header-section {
+    h1 { color: #ffffff !important; }
+    .count-label { color: #c4c4c4; }
+  }
+  .custom-filter ion-segment-button {
+    --color-checked: #8ab8f5;
+    --indicator-color: #8ab8f5;
+  }
   .pet-card { 
     background: #1a1a1a; 
-    .info-row { color: #e0e0e0; } 
     border: 1px solid #333;
+    ion-card-content .pet-info .info-row {
+      color: #e0e0e0;
+      ion-icon { color: #8ab8f5; }
+    }
   }
   .search-box ion-searchbar {
     --background: #252525;
